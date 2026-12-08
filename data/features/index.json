@@ -1,6 +1,37 @@
 {
   "features": [
     {
+      "slug": "2026-12-08-primer-conversational-pretraining-and-efficient-decoding-in-speech-generation",
+      "type": "primer",
+      "date": "2026-12-08",
+      "readTimeMinutes": 10,
+      "readTimeMinutesEn": 5,
+      "sourceCount": 8,
+      "title": "音声生成における会話型事前学習と効率的なデコードのフロンティア",
+      "titleEn": "Frontiers of Conversational Pretraining and Efficient Decoding in Speech Generation",
+      "dek": "近代的な音声生成システムにおける、会話コーパスの事前学習、複数トークンデコードの加速、およびストリーミング抽出技術の包括的な分析。",
+      "dekEn": "A comprehensive analysis of conversational corpus pretraining, multi-token decoding acceleration, and streaming extraction techniques in modern speech generation systems.",
+      "file": "2026-12-08-primer-conversational-pretraining-and-efficient-decoding-in-speech-generation.json",
+      "topicKey": "conversational-pretraining-and-efficient-decoding-in-speech-generation",
+      "searchTerms": [
+        "speech language models",
+        "conversational speech",
+        "text-to-speech",
+        "streaming target speaker extraction"
+      ],
+      "sourcePaperIds": [
+        "2612.05410",
+        "2612.06192",
+        "2612.05293",
+        "2611.38714",
+        "2408.09215",
+        "2509.13785",
+        "2609.27514",
+        "2306.07691"
+      ],
+      "generatedAt": "2026-12-08T03:09:42.815146+00:00"
+    },
+    {
       "slug": "2026-11-24-debate-audio-llm-evidence-grounding-and-faithfulness",
       "type": "debate",
       "date": "2026-11-24",
@@ -306,5 +337,5 @@
       "generatedAt": "2026-07-16T03:02:00.739750+00:00"
     }
   ],
-  "generatedAt": "2026-11-24T03:05:51.791231+00:00"
+  "generatedAt": "2026-12-08T03:09:42.815146+00:00"
 }

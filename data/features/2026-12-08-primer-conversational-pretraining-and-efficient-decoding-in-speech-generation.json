@@ -1,0 +1,397 @@
+{
+  "title": "音声生成における会話型事前学習と効率的なデコードのフロンティア",
+  "titleEn": "Frontiers of Conversational Pretraining and Efficient Decoding in Speech Generation",
+  "dek": "近代的な音声生成システムにおける、会話コーパスの事前学習、複数トークンデコードの加速、およびストリーミング抽出技術の包括的な分析。",
+  "dekEn": "A comprehensive analysis of conversational corpus pretraining, multi-token decoding acceleration, and streaming extraction techniques in modern speech generation systems.",
+  "summaryEn": "Recent advances in speech generation and foundation models focus on overcoming the unnaturalness of traditional read-speech text-to-speech systems, accelerating autoregressive inference, and enabling robust streaming target speaker extraction. Traditional text-to-speech models, predominantly trained on clean read speech, lack the hesitations, tempo shifts, and natural disfluencies of human interaction. To bridge this gap, conversational pretraining approaches leverage vast amounts of unscripted conversational audio, initializing speech language models on discrete acoustic tokens prior to supervised fine-tuning. Concurrently, inference efficiency remains a critical bottleneck given that speech models encode audio as dense sequences of tokens. Mask-driven multi-token prediction mechanisms address this by predicting multiple future tokens in a single forward pass without requiring external draft models. Furthermore, streaming target speaker extraction architectures integrate automatic speech recognition backends to supply reliable semantic conditioning under low-latency constraints. Finally, advanced sparsity-aware pruning techniques enable layer-level and fine-grained structural compression of foundation models, significantly reducing computational overhead while maintaining competitive performance across diverse speech processing benchmarks, complemented by broader community challenges and synthetic dataset developments.",
+  "keyPointsEn": [
+    "Conversational pretraining on unscripted speech significantly improves naturalness and introduces authentic human disfluencies.",
+    "Mask-driven multi-token prediction accelerates waveform synthesis by predicting multiple acoustic tokens per forward pass.",
+    "Streaming target speaker extraction combines semantic conditioning with chunk-by-chunk processing to preserve intelligibility."
+  ],
+  "perspectives": [
+    {
+      "id": "mechanism",
+      "label": "事前学習と複数トークンのメカニズム",
+      "description": "会話コーパスの初期化とマスク駆動型の複数トークン予測が、音声言語モデルの表現力と推論効率をどのように向上させるかを検証します。",
+      "labelEn": "Pretraining and Multi-Token Mechanics",
+      "descriptionEn": "Examines how conversational corpus initialization and mask-driven multi-token prediction enhance speech language model expressiveness and inference efficiency.",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "practitioner",
+      "label": "ストリーミングとモデル圧縮の制約",
+      "description": "リアルタイムのストリーミング処理と、スパース性を意識したプルーニング技術によって課される運用上および計算上の制約を考慮します。",
+      "labelEn": "Streaming and Model Compression Constraints",
+      "descriptionEn": "Considers the operational and computational constraints imposed by real-time streaming processing and sparsity-aware pruning techniques.",
+      "sourceIds": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "評価指標と知覚的品質",
+      "description": "客観的なエラー率や損失関数と、人間の知覚的な自然さとの間のギャップについて、指標の過剰適合のリスクやコミュニティのチャレンジベンチマークとともに議論します。",
+      "labelEn": "Evaluation Metrics and Perceptual Quality",
+      "descriptionEn": "Discusses the gap between objective error rates or loss functions and human perceptual naturalness, along with risks of metric overfitting and community challenge benchmarks.",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S5",
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-needed",
+      "heading": "レガシー音声合成における会話の欠損",
+      "headingEn": "The Conversational Deficit in Legacy Speech Synthesis",
+      "blocks": [
+        {
+          "id": "block-why-1",
+          "text": "従来の音声合成システムは、主にクリーンな朗読音声コーパスに依存してきたため、その合成音声は均一で、過度に洗練され、特異的に人工的な響きを持つものになっていた。自然な人間の対話には、頻繁なポーズ、言いよどみ、動的なテンポの変動、ピッチの変動といったニュアンスが特徴的であるが、こうした録音には通常自発的なインタラクションのトランスクリプトが欠けているため、朗読音声データセットではめったに捉えられない。その結果、インタラクティブな環境にこれまでのレガシーモデルを導入すると、深刻な会話の欠損が露呈し、人間の発話スタイルを正確にモデル化するために、台本のない複数話者による会話のやり取りを直接学習した基礎アーキテクチャが必要となる。研究者らは、朗読音声が本質的に狭い音響的事前分布を確立しており、話し手同士が頻繁に発話を重ね合わせたり、どもったり、語用論的文脈に基づいて話す速度を動的に変化させたりする現実世界のインタラクションへの汎化が制限されることを突き止めている。この制限により、レガシーモデルは現代の対話型アプリケーションには不向きなものとなっている。",
+          "textEn": "Traditional text-to-speech systems have predominantly relied on clean, read-speech corpora, resulting in synthetic output that sounds uniform, overly polished, and distinctively artificial. Natural human dialogue is characterized by frequent pauses, hesitations, dynamic tempo fluctuations, and pitch variations—nuances that are rarely captured in read-speech datasets because such recordings typically lack spontaneous interaction transcripts. Consequently, deploying these legacy models in interactive environments exposes a severe conversational deficit, necessitating foundational architectures trained directly on unscripted, multi-speaker conversational exchanges to accurately model human speaking styles. Researchers have identified that read speech establishes a fundamentally narrow acoustic prior, which limits generalization to real-world interactions where interlocutors frequently overlap, stutter, or dynamically shift their speaking rates based on pragmatic context. This limitation makes legacy models ill-suited for modern interactive applications.",
+          "sourceIds": [
+            "S1"
+          ]
+        },
+        {
+          "id": "block-why-2",
+          "text": "音響的な自然さに加え、現実世界での導入には、厳しい遅延制約の下で音声ストリームを処理することが求められる。従来のターゲット話者抽出フレームワークは、入力発話全体に基づいて抽出条件を設定するため、ストリーミングアプリケーションには根本的に不向きである。低遅延のリアルタイム処理を実現するためにチャンクサイズを小さくすると、既存のストリーミングモデルは明瞭度や知覚品質が壊滅的に低下する問題に直面する。この研究上のギャップに対処するには、利用可能な時間的文脈が縮小しても意味的一貫性を維持する、革新的な条件付けメカニズムが求められる。信頼できる意味的アンカーがなければ、ストリーミングアーキテクチャは背景雑音や競合する音響ストリームの中でターゲット話者を見失ってしまい、実用化に向けた深刻な運用上のボトルネックを引き起こす。",
+          "textEn": "Beyond acoustic naturalness, real-world deployment requires processing audio streams under strict latency constraints. Conventional target speaker extraction frameworks condition extraction on entire input utterances, rendering them fundamentally unsuitable for streaming applications. When chunk sizes are reduced to achieve low-latency real-time processing, existing streaming models suffer from catastrophic degradation in intelligibility and perceptual quality. Addressing this research gap demands innovative conditioning mechanisms that sustain semantic coherence even as available temporal context shrinks. Without reliable semantic anchors, streaming architectures lose track of the target speaker amid background noise and competing acoustic streams, creating severe operational bottlenecks for practical deployment.",
+          "sourceIds": [
+            "S3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": "朗読音声のベースラインから教師なし音響事前学習へ",
+      "headingEn": "From Read-Speech Baselines to Unsupervised Acoustic Pretraining",
+      "blocks": [
+        {
+          "id": "block-history-1",
+          "text": "音声生成の進化は、パラメトリック法や波形接続法から始まり、やがてLJSpeechのような単一話者の朗読コーパスでエンドツーエンドに学習された深層ニューラルテキスト音声合成モデルへと移行していった。その後、ゼロショット話者適応を改善するために、アーキテクチャにスタイル拡散や敵対的学習、および大規模な事前学習済み音声言語モデルが統合されるようになったが、それらは本質的に朗読音声の分布に縛られたままであった。パラダイムの転換点となったのは、会話コーパスから派生したコーデックトークンを用いた大規模な教師なし事前学習の導入であり、これによりモデルは朗読タスクのファインチューニングを行う前に、時間的ダイナミクスや非流暢性を学習できるようになった。この歴史的変遷は、頑健な音響モデルがテキストスクリプトを音声波形にマッピングする方法を学ぶ前に、まず台本のない対話の分布特性を内面化しなければならないという認識の高まりを反映している。",
+          "textEn": "The evolution of speech generation began with parametric and concatenative methods, eventually transitioning to deep neural text-to-speech models trained end-to-end on single-speaker read corpora like LJSpeech. While architectures subsequently integrated style diffusion and adversarial training with large pretrained speech language models to improve zero-shot speaker adaptation, they remained fundamentally bound to read-speech distributions. The paradigm shifted with the introduction of large-scale unsupervised pretraining on codec tokens derived from conversational corpora, allowing models to learn temporal dynamics and disfluencies prior to reading-task fine-tuning. This historical transition reflects a growing recognition that robust acoustic models must first internalize the distributional properties of unscripted dialogue before learning to map text scripts to speech waveforms.",
+          "sourceIds": [
+            "S1",
+            "S8"
+          ]
+        },
+        {
+          "id": "block-history-2",
+          "text": "同時に、音声基盤モデルは、静的で非圧縮のアーキテクチャから統合型圧縮フレームワークへと進化しました。初期のプルーニング（枝刈り）アプローチは、オフラインのパラメータ大きさ閾値や粗粒度のニューラルアーキテクチャ探索に大きく依存していましたが、これらは多くの場合、深刻な最適化のハードルをもたらし、大規模な事後再訓練フェーズを必要としました。これにより、プルーニングを訓練サイクルに直接統合する動的なスパース性認識ゲーティング機構の開発が進み、その結果、多様な下流の音声処理タスクにおいて、高い圧縮率と最小限の性能低下の両立が可能になりました。こうした方法論的転換により、モデル圧縮技術は、エッジハードウェアやリアルタイム推論の厳格な要求水準へと段階的に適合してきました。",
+          "textEn": "Concurrently, speech foundation models evolved from static, uncompressed architectures toward integrated compression frameworks. Early pruning approaches relied heavily on offline parameter magnitude thresholds or coarse-grained neural architecture search, which often introduced severe optimization hurdles and required extensive post-hoc retraining phases. This led to the development of dynamic, sparsity-aware gating mechanisms that integrate pruning directly into the training cycle, thereby reconciling high compression ratios with minimal performance loss across diverse downstream speech processing tasks. These methodological shifts have progressively aligned model compression techniques with the rigorous demands of edge hardware and real-time inference.",
+          "sourceIds": [
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "approaches",
+      "heading": "アーキテクチャのメカニズム：会話型事前学習と複数トークンデコード",
+      "headingEn": "Architectural Mechanisms: Conversational Pretraining and Multi-Token Decoding",
+      "blocks": [
+        {
+          "id": "block-approaches-1",
+          "text": "対話型事前学習に対する有力なアプローチには、大規模な音声言語モデルを、離散コーデックトークンとして量子化された数万時間の対話型音声を用いて、テキストを一切使用せずにまず事前学習する多段階アーキテクチャが含まれます。その後の教師あり微調整段階では、スクリプト、音声プロンプト、およびオプションの対話ターンがターゲットシーケンスの前に付加されます。この初期化戦略により、最初から訓練されたモデルと比較して、検証ロスの大幅な削減と、より高い予測自然度スコアがもたらされ、対話への曝露が堅牢な音響事前分布を提供することが示されます。実践者は、推論時にガイダンス機構を活用して、相槌の頻度や全体の話し方のテンポなどのスタイルの属性を制御することができます。",
+          "textEn": "A prominent approach to conversational pretraining involves a multi-stage architecture where a large speech language model is first pretrained entirely without text on tens of thousands of hours of conversational audio, quantized as discrete codec tokens. During the subsequent supervised fine-tuning stage, scripts, voice prompts, and optional conversational turns are prepended to target sequences. This initialization strategy yields substantial reductions in validation loss and higher predicted naturalness scores compared to models trained entirely from scratch, demonstrating that conversational exposure provides a robust acoustic prior. Practitioners can leverage guidance mechanisms at inference time to control stylistic attributes, such as adjusting the frequency of conversational fillers and overall speaking tempo.",
+          "sourceIds": [
+            "S1"
+          ]
+        },
+        {
+          "id": "block-approaches-2",
+          "text": "高密度の音響トークンの自己回帰生成に伴う深刻な計算上のボトルネックを軽減するため、マスク駆動型マルチトークン予測機構は、訓練中に連続した音声トークンのスパンをマスクに置き換えます。デコーダは、音響履歴が欠落しているにもかかわらず、後続の本物のトークンを予測することを学習します。推論時には、ネイティブの出力ヘッドが、最終的な本物の位置と追加されたマスクから複数のトークンを同時に予測し、予測を直接確定させることで、補助的なドラフトモデルや検証段階を必要とせずに波形合成を大幅に加速させます。この設計により、複数の言語ベンチマークにおいて、訓練の経済性と推論の高速化のバランスが正常に保たれます。",
+          "textEn": "To alleviate the severe computational bottlenecks associated with autoregressive generation of dense acoustic tokens, mask-driven multi-token prediction mechanisms replace contiguous spans of speech tokens with masks during training. The decoder learns to predict subsequent real tokens despite missing acoustic history. During inference, native output heads predict multiple tokens simultaneously from final real positions and appended masks, committing predictions directly and accelerating waveform synthesis significantly without requiring auxiliary draft models or verification stages. This design successfully balances training economy with inference speedup across multiple language benchmarks.",
+          "sourceIds": [
+            "S2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perspectives",
+      "heading": "効率性、制約、意味論に関する多次元的視点",
+      "headingEn": "Multidimensional Perspectives on Efficiency, Constraints, and Semantics",
+      "blocks": [
+        {
+          "id": "block-perspectives-1",
+          "text": "モデルのメカニズムという観点から音声生成を検証すると、教師なし事前学習と並列デコード戦略が表現学習をどのように再構築するかが明らかになります。会話コーパスでのモデル初期化とマスク駆動型予測の活用により、システムは表現力の向上と推論速度の高速化を実現します。しかし、こうしたアーキテクチャ上の選択は、訓練の安定性、シーケンス容量、および複数トークンの展開におけるメモリオーバーヘッドの間に複雑なトレードオフをもたらします。研究者は、マスクされたスパンに割り当てられるシーケンス長の割り当てと、複数の出力ヘッドにわたって長距離の意味的一貫性を維持するネットワークの容量とのバランスを慎重に取る必要があります。",
+          "textEn": "Examining speech generation through the lens of model mechanics reveals how unsupervised pretraining and parallel decoding strategies reshape representation learning. By initializing models on conversational corpora and utilizing mask-driven prediction, systems achieve enhanced expressiveness and faster inference speeds. However, these architectural choices introduce complex trade-offs between training stability, sequence capacity, and memory overhead during multi-token unrolling. Researchers must carefully balance the sequence length allocations dedicated to masked spans against the network's capacity to maintain long-range semantic coherence across multiple output heads.",
+          "sourceIds": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "id": "block-perspectives-2",
+          "text": "実務者の視点から見ると、ストリーミングモデルの展開には厳格なハードウェアおよびレイテンシの制約が伴います。ストリーミング対応のターゲット話者抽出モデルは、自動音声認識バックエンドを統合してチャンクごとに信頼性の高い意味的条件付けを提供することで、低レイテンシの課題を解決します。同時に、スパース性を意識したゲーティング技術により、実務者は構造化および非構造化プルーニングを介して基盤モデルを圧縮でき、リソースが制限された本番環境に適した大幅な高速化とパラメータ削減を達成できます。これらの技術により、高性能な音声基盤モデルが厳格なメモリおよび計算量の制約下でも効率的に動作することが保証されます。",
+          "textEn": "From the practitioner's standpoint, deploying streaming models entails rigorous hardware and latency constraints. Streaming target speaker extraction models resolve low-latency challenges by integrating automatic speech recognition backends to supply reliable semantic conditioning chunk by chunk. Concurrently, sparsity-aware gating techniques allow practitioners to compress foundation models via structured and unstructured pruning, achieving substantial speedups and parameter reductions suitable for resource-constrained production environments. These techniques ensure that high-performance speech foundation models can operate efficiently under strict memory and computational budgets.",
+          "sourceIds": [
+            "S3",
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "評価の限界と知覚的乖離",
+      "headingEn": "Evaluation Limitations and Perceptual Discrepancies",
+      "blocks": [
+        {
+          "id": "block-limits-1",
+          "text": "現代の音声生成システムを評価する上での永続的な課題は、客観的な誤差指標と人間の知覚品質との間の乖離が広がっている点にあります。自動スコアリングツールや単語誤り率は拡張性のあるベンチマークを提供しますが、会話の自然さ、テンポ、感情的なニュアンスにおける微妙な差異を捉えきれないことが多々あります。さらに、特定の損失関数やプロキシ指標に対してモデルを最適化すると、指標の過学習という明確なリスクが生じます。これにより、システムは標準化された評価セットで卓越したスコアを達成する一方で、制約のない現実世界の会話シナリオでは不自然なアーティファクトを示すことになります。この乖離は、自動指標を厳格な人間の聴取評価で補完する必要性を強調しています。",
+          "textEn": "A persistent challenge in evaluating modern speech generation systems lies in the widening gap between objective error metrics and human perceptual quality. While automated scoring tools and word error rates provide scalable benchmarks, they frequently fail to capture subtle nuances in conversational naturalness, pacing, and emotional affect. Furthermore, optimizing models against specific loss functions or proxy metrics creates a distinct risk of metric overfitting, where systems achieve exceptional scores on standardized evaluation sets while exhibiting unnatural artifacts in unconstrained, real-world conversational scenarios. This discrepancy underscores the necessity of supplementing automated metrics with rigorous human listening evaluations.",
+          "sourceIds": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "id": "block-limits-2",
+          "text": "多言語対話型音声言語モデルのコンテストや、複数話者認識のための合成データパイプラインといったコミュニティ全体の取り組みは、評価のギャップを軽減するために標準化されたタスクとデータセットの多様性が不可欠であることを強調している。実証評価によると、音声プロンプトは生成される話者アイデンティティに強い影響を与える一方で、対話相手による2番目以降の会話ターンが十分に活用されていないことが多く、システムのロバスト性を検証するための厳格なクロスリンガルおよび複数話者ベンチマークの必要性が浮き彫りになっている。こうした評価上の限界に対処することは、研究の進展が現実世界の展開へと確実につながるようにするために依然として極めて重要である。",
+          "textEn": "Broader community efforts, such as the Multilingual Conversational Speech Language Model challenges and synthetic data pipelines for multi-speaker recognition, emphasize that standardized tasks and dataset diversity are essential for mitigating evaluation gaps. Empirical evaluations indicate that while voice prompts strongly influence generated speaker identity, secondary conversational turns from interlocutors are often underutilized, highlighting the necessity of rigorous cross-lingual and multi-speaker benchmarks to validate system robustness. Addressing these evaluation limitations remains vital for ensuring that research advancements translate reliably into robust real-world deployments.",
+          "sourceIds": [
+            "S1",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "heading": "今後の展望と実践的な実装ガイドライン",
+      "headingEn": "Future Outlook and Practical Implementation Guidelines",
+      "blocks": [
+        {
+          "id": "block-outlook-1",
+          "text": "対話型事前学習、効率的なマルチトークンデコーディング、およびストリーミング型意味条件付けの統合は、音声AI研究における重要なマイルストーンとなる。今後の調査は、静的な音声プロンプトに主として依存するのではなく、モデルが複数話者の対話履歴から会話のダイナミクスを完全に吸収できるようにし、インタラクティブなスタイル適応におけるギャップを埋めることに焦点を当てる可能性が高い。研究者にとって、事前学習済み重みのオープンソース化やコミュニティコンテストへの参加は、多様な多言語コーパスにわたるスケーラブルな圧縮・抽出手法を検証する上で依然として不可欠である。共同ベンチマークは、対話型音声システムにおける基礎的な進歩を今後も牽引し続けるだろう。",
+          "textEn": "The integration of conversational pretraining, efficient multi-token decoding, and streaming semantic conditioning marks a significant milestone in speech AI research. Future investigations will likely focus on closing the gap in interactive style adaptation, enabling models to fully assimilate conversational dynamics from multi-speaker dialogue histories rather than relying primarily on static voice prompts. For researchers, open-sourcing pretraining weights and participating in community challenges remains essential for validating scalable compression and extraction techniques across diverse multilingual corpora. Collaborative benchmarking will continue to drive foundational progress in conversational speech systems.",
+          "sourceIds": [
+            "S1",
+            "S2",
+            "S3",
+            "S6",
+            "S7"
+          ]
+        },
+        {
+          "id": "block-outlook-2",
+          "text": "現実世界の制約に対処する実務者にとって、統合されたスパース性認識プルーニングとチャンクベースのストリーミングアーキテクチャを採用することは、エッジハードウェアとサーバーハードウェアの両方で高性能な音声基盤モデルを展開するための現実的な道筋を提供する。圧縮率と明瞭度指標のバランスを慎重に取り、ガイド付き推論を活用してスタイルの非流暢性を制御することにより、エンジニアリングチームは、厳格な計算予算に違反することなく、応答性が高く自然な響きの対話エージェントを構築できる。ターゲットとなるハードウェアプロファイル全体での厳格な実証検証は、本格的な本番展開の前に不可欠なステップであり続ける。",
+          "textEn": "For practitioners navigating real-world constraints, adopting integrated sparsity-aware pruning and chunk-based streaming architectures offers a viable path toward deploying high-performance speech foundation models on edge and server hardware alike. By carefully balancing compression ratios against intelligibility metrics and leveraging guided inference to control stylistic disfluencies, engineering teams can build responsive, natural-sounding conversational agents without violating strict computational budgets. Rigorous empirical validation across target hardware profiles remains an indispensable step prior to full-scale production rollout.",
+          "sourceIds": [
+            "S2",
+            "S3",
+            "S4"
+          ]
+        }
+      ]
+    }
+  ],
+  "translation": {
+    "targetLanguage": "ja",
+    "status": "passed",
+    "revisionCount": 1,
+    "verifiedAt": "2026-12-08T03:09:42.815146+00:00"
+  },
+  "schemaVersion": 1,
+  "sourceLanguage": "en",
+  "slug": "2026-12-08-primer-conversational-pretraining-and-efficient-decoding-in-speech-generation",
+  "type": "primer",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T03:09:42.815146+00:00",
+  "topicKey": "conversational-pretraining-and-efficient-decoding-in-speech-generation",
+  "searchTerms": [
+    "speech language models",
+    "conversational speech",
+    "text-to-speech",
+    "streaming target speaker extraction"
+  ],
+  "sources": [
+    {
+      "arxivId": "2612.05410",
+      "title": "Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech",
+      "abstract": "Most text-to-speech systems are trained on read speech and sound like it: even, clean and a little too perfect. People talking to each other pause, hesitate, speed up and change pitch, and these habits are learned most easily from conversation, which rarely comes with transcripts. We present Caesura, an English text-to-speech model built in two stages. First, a 515M speech language model is pretrained without any text on about 96k hours of conversational speech, as Mimi codec tokens. Second, the same model is taught to read: the script, a voice prompt and an optional turn of the other speaker are placed before the target speech in one sequence, and the model is fine-tuned on 7,053 hours of transcribed speech. New inputs start at zero, so fine-tuning begins exactly from the pretrained model. With equal reading budgets, starting from the pretrained model gives a validation loss 0.19 nats lower on the first codebook and 0.86 nats lower on the acoustic codebooks than starting from scratch, and predicted naturalness (UTMOS) 0.9 higher, although single takes are not read more accurately. We find that text normalisation, not phoneme input or model changes, fixes most reading errors on hard words; that the model reads with a tempo close to real speech and adds fillers on its own; and that the voice prompt is used strongly while the other speaker's turn is hardly used, so the reply does not yet take its manner from it. A manner level from calm to lively, with guidance at inference, sets how many fillers the model adds. On a 30-text comparison set, with the best of five takes chosen by a different recogniser than the scoring one and no manner level, Caesura reaches a word error rate of 0.016 (0.025 with a single take), against 0.014 and 0.002 for single takes of two commercial systems, at the same speaking rate. Code and weights are released under Apache-2.0.",
+      "authors": [
+        "Bagzhan Karl"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.05410",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Manifestro/caesura"
+        },
+        {
+          "label": "Project",
+          "url": "https://manifestro.io/models/caesura"
+        }
+      ],
+      "sourceId": "S1"
+    },
+    {
+      "arxivId": "2612.06192",
+      "title": "Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs",
+      "abstract": "Speech language models encode a few seconds of audio as hundreds of acoustic tokens. Predicting several tokens in one forward pass can shorten synthesis, but inserting extra prediction positions during training leaves less room for real speech in each sequence. We introduce Mask-Driven Speech Multi-Token Prediction (MSMTP), which replaces contiguous spans of speech tokens with masks at their original positions. The decoder learns to predict the next real token even where part of its acoustic history is missing. At inference, its native output head predicts up to K+1 tokens from the final real position and K appended masks. The decoder commits those predictions directly and removes the masks from its cache. On VocalNet-8B, four epochs took 116 GPU-hours for MSMTP, 161 for the TiDAR speech adaptation and 467 for the YLKF adaptation (seed 2026). On SEED-TTS English and Chinese, generating up to three speech tokens per forward pass (K=2) accelerated waveform synthesis by 1.34-1.77x over matched autoregressive baselines on an NVIDIA H800. English word and Chinese character error rates rose by 0.25 and 0.10 percentage points on CosyVoice 2, respectively, and by 1.23 and 1.38 points on CosyVoice 3. Mean naturalness scores from five listeners ranged from 4.40 to 4.95 out of five at this setting. MSMTP thus combines lower training cost with faster speech generation in a single model, without a separate draft model or verification stage.",
+      "authors": [
+        "Haoning Xu",
+        "Zhaoqing Li",
+        "Shuang Liu",
+        "Huimeng Wang",
+        "Youjun Chen"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.06192",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [],
+      "sourceId": "S2"
+    },
+    {
+      "arxivId": "2612.05293",
+      "title": "Listen, Then Resynthesize: Streaming Target Speaker Extraction with Target-Aware Semantic Conditioning",
+      "abstract": "Generative models have advanced target speaker extraction (TSE), but most condition on the entire input speech and are unsuitable for streaming. With limited context, existing streaming TSE models lose intelligibility and perceptual quality as the chunk shrinks. We propose a streaming generative TSE architecture that integrates target-speaker automatic speech recognition (TS-ASR) to provide reliable semantic conditioning. A TS-ASR model transcribes the target speaker chunk by chunk, and a codec language model generates the target speech frame by frame from the recognized text, target-aware semantic features of the TS-ASR model, and mixture codec tokens. A single model supports chunk sizes from 80 ms to 2 s and offline inference. On Libri2Mix, it outperforms prior streaming generative TSE in intelligibility at every chunk size, with perceptual quality comparable to offline generative models, and runs in real time with low first-packet latency on one GPU. Our code and models are available at https://github.com/AmphionTeam/Listen-Then-Resynthesize.",
+      "authors": [
+        "Xu Li",
+        "Yanglin Zhang",
+        "Mingdong Yu",
+        "Zhizheng Wu"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.05293",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [
+        {
+          "label": "Code",
+          "url": "https://github.com/AmphionTeam/Listen-Then-Resynthesize"
+        }
+      ],
+      "sourceId": "S3"
+    },
+    {
+      "arxivId": "2611.38714",
+      "title": "Towards High-performance and Fine-grained SSL Speech Foundation Models Pruning Using Sparsity-Aware Self-Pinching Gates",
+      "abstract": "This paper presents a scalable speech foundation model compression approach integrating model pruning and parameter update into one cycle. Highly compact sparsity-aware self-pinching gates (SASPG) each containing a single learnable threshold are layer-level tied. They are jointly learned with uncompressed models using either CTC cost for ASR task-specific model pruning, or distillation loss in task-agnostic pruning. Fine-grained node-level unstructured and coarse-grained channel-level structured pruning adjust the trade-off between performance and hardware-friendly speedup. Experiments on the LibriSpeech-100hr, LibriSpeech-960hr and SUPERB datasets suggest consistent performance improvements over parameter magnitude-based offline pruning, coarse-grained NAS and DPHuBERT-based integrated pruning approaches. Average ASR word error rate (WER) reductions of up to 51.98% and 7.61% absolute (76.32% and 46.04% relative) are obtained using SASPG across the LibriSpeech dataset (dev-clean, dev-other, test-clean, and test-other) over parameter magnitude pruned wav2vec2.0-Base and HuBERT-Large models, respectively. Node-level SASPG achieves statistically lossless 5x (80% sparsity) and 3.3x (70% sparsity) compression ratios on wav2vec2.0-Base and HuBERT-Large, respectively. Channel-level SASPG achieves maximum average WER reductions of 13.50% and 2.47% absolute over its magnitude-based counterparts on wav2vec2.0-Base and HuBERT-Large, respectively. Measured speedups reach up to 1.62$\\times$ and 1.87$\\times$, respectively. SASPG's performance superiority over magnitude-based pruning and DPHuBERT is demonstrated across 9, 8, 9 and 8 SUPERB subtasks out of 10 on wav2vec2.0-Base, HuBERT-Base, WavLM-Base+ and HuBERT-Large models, respectively, while achieving a 2056x reduction in pruning-specific parameter overhead compared to DPHuBERT. Our code is available at https://github.com/hanyxu/SASPG-pruning.",
+      "authors": [
+        "Haoning Xu",
+        "Zhaoqing Li",
+        "Youjun Chen",
+        "Huimeng Wang",
+        "Zengrui Jin"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2611.38714",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [
+        {
+          "label": "Code",
+          "url": "https://github.com/hanyxu/SASPG-pruning"
+        }
+      ],
+      "sourceId": "S4"
+    },
+    {
+      "arxivId": "2408.09215",
+      "title": "Generating Data with Text-to-Speech and Large-Language Models for Conversational Speech Recognition",
+      "abstract": "Currently, a common approach in many speech processing tasks is to leverage large scale pre-trained models by fine-tuning them on in-domain data for a particular application. Yet obtaining even a small amount of such data can be problematic, especially for sensitive domains and conversational speech scenarios, due to both privacy issues and annotation costs. To address this, synthetic data generation using single speaker datasets has been employed. Yet, for multi-speaker cases, such an approach often requires extensive manual effort and is prone to domain mismatches. In this work, we propose a synthetic data generation pipeline for multi-speaker conversational ASR, leveraging a large language model (LLM) for content creation and a conversational multi-speaker text-to-speech (TTS) model for speech synthesis. We conduct evaluation by fine-tuning the Whisper ASR model for telephone and distant conversational speech settings, using both in-domain data and generated synthetic data. Our results show that the proposed method is able to significantly outperform classical multi-speaker generation approaches that use external, non-conversational speech datasets.",
+      "authors": [
+        "Samuele Cornell",
+        "Jordan Darefsky",
+        "Zhiyao Duan",
+        "Shinji Watanabe"
+      ],
+      "publishedAt": "2024-08-17T14:47:05Z",
+      "url": "https://arxiv.org/abs/2408.09215",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S5"
+    },
+    {
+      "arxivId": "2509.13785",
+      "title": "Summary on The Multilingual Conversational Speech Language Model Challenge: Datasets, Tasks, Baselines, and Methods",
+      "abstract": "This paper summarizes the Interspeech2025 Multilingual Conversational Speech Language Model (MLC-SLM) challenge, which aims to advance the exploration of building effective multilingual conversational speech LLMs (SLLMs). We provide a detailed description of the task settings for the MLC-SLM challenge, the released real-world multilingual conversational speech dataset totaling approximately 1,604 hours, and the baseline systems for participants. The MLC-SLM challenge attracts 78 teams from 13 countries to participate, with 489 valid leaderboard results and 14 technical reports for the two tasks. We distill valuable insights on building multilingual conversational SLLMs based on submissions from participants, aiming to contribute to the advancement of the community.",
+      "authors": [
+        "Bingshen Mu",
+        "Pengcheng Guo",
+        "Zhaokai Sun",
+        "Shuai Wang",
+        "Hexin Liu",
+        "Mingchen Shao",
+        "Lei Xie",
+        "Eng Siong Chng",
+        "Longshuai Xiao",
+        "Qiangze Feng",
+        "Daliang Wang"
+      ],
+      "publishedAt": "2025-09-17T07:55:39Z",
+      "url": "https://arxiv.org/abs/2509.13785",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S6"
+    },
+    {
+      "arxivId": "2609.27514",
+      "title": "The Second MLC-SLM Challenge: Multilingual Conversational Speech Diarization, Recognition, and Understanding",
+      "abstract": "This paper summarizes the Interspeech2026 second Multilingual Conversational Speech Language Model (MLC-SLM) Challenge, which aims to advance the development of effective multilingual conversational speech language models. We describe the two challenge tasks: multilingual conversational speech diarization and recognition, and multilingual conversational speech understanding, together with the released real-world conversational speech dataset, evaluation protocols, and baseline systems. The challenge attracted 91 teams worldwide, with 704 valid leaderboard results and 14 technical reports across the two tasks. Based on the participating systems, we summarize representative approaches and distill practical insights into multilingual conversational speech recognition and understanding to support future research in the community.",
+      "authors": [
+        "Bingshen Mu",
+        "Mingchen Shao",
+        "Zhennan Lin",
+        "Liumeng Xue",
+        "Hexin Liu",
+        "Lei Xie",
+        "Eng Siong Chng",
+        "Longshuai Xiao",
+        "Qiangze Feng",
+        "Daliang Wang"
+      ],
+      "publishedAt": "2026-09-23T08:12:07Z",
+      "url": "https://arxiv.org/abs/2609.27514",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S7"
+    },
+    {
+      "arxivId": "2306.07691",
+      "title": "StyleTTS 2: Towards Human-Level Text-to-Speech through Style Diffusion and Adversarial Training with Large Speech Language Models",
+      "abstract": "In this paper, we present StyleTTS 2, a text-to-speech (TTS) model that leverages style diffusion and adversarial training with large speech language models (SLMs) to achieve human-level TTS synthesis. StyleTTS 2 differs from its predecessor by modeling styles as a latent random variable through diffusion models to generate the most suitable style for the text without requiring reference speech, achieving efficient latent diffusion while benefiting from the diverse speech synthesis offered by diffusion models. Furthermore, we employ large pre-trained SLMs, such as WavLM, as discriminators with our novel differentiable duration modeling for end-to-end training, resulting in improved speech naturalness. StyleTTS 2 surpasses human recordings on the single-speaker LJSpeech dataset and matches it on the multispeaker VCTK dataset as judged by native English speakers. Moreover, when trained on the LibriTTS dataset, our model outperforms previous publicly available models for zero-shot speaker adaptation. This work achieves the first human-level TTS on both single and multispeaker datasets, showcasing the potential of style diffusion and adversarial training with large SLMs. The audio demos and source code are available at https://styletts2.github.io/.",
+      "authors": [
+        "Yinghao Aaron Li",
+        "Cong Han",
+        "Vinay S. Raghavan",
+        "Gavin Mischler",
+        "Nima Mesgarani"
+      ],
+      "publishedAt": "2023-06-13T11:04:43Z",
+      "url": "https://arxiv.org/abs/2306.07691",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S8"
+    }
+  ],
+  "readTimeMinutes": 10,
+  "readTimeMinutesEn": 5,
+  "verification": {
+    "status": "passed",
+    "revisionCount": 0,
+    "verifiedAt": "2026-12-08T03:09:42.815146+00:00",
+    "canonicalLanguage": "en",
+    "translationRevisionCount": 1
+  }
+}
