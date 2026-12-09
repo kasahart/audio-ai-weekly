@@ -23,6 +23,19 @@ SETTINGS = yaml.safe_load((ROOT / "config/settings.yaml").read_text())
 KEYWORDS = yaml.safe_load((ROOT / "config/keywords.yaml").read_text())
 ANALYSIS_SETTINGS = SETTINGS["analysis"]
 METADATA_SETTINGS = SETTINGS["metadata"]
+# arXiv API Terms of Use: at most one request every three seconds.
+ARXIV_REQUEST_INTERVAL = max(3.0, float(SETTINGS["arxiv"]["request_interval"]))
+_last_arxiv_request: float | None = None
+
+
+def wait_for_arxiv_slot(clock=time.monotonic, sleep=time.sleep) -> None:
+    """Space arXiv API calls by ARXIV_REQUEST_INTERVAL, regardless of other work in between."""
+    global _last_arxiv_request
+    if _last_arxiv_request is not None:
+        remaining = ARXIV_REQUEST_INTERVAL - (clock() - _last_arxiv_request)
+        if remaining > 0:
+            sleep(remaining)
+    _last_arxiv_request = clock()
 
 NS = {"atom": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 
@@ -33,6 +46,7 @@ AI_FIELDS = ("abstractJa", "task", "taskEn", "proposedMethod", "datasets",
 def fetch_arxiv_meta(arxiv_id: str) -> dict:
     clean_id = arxiv_id.split("v")[0]
     url = f"https://export.arxiv.org/api/query?id_list={clean_id}&max_results=1"
+    wait_for_arxiv_slot()
     try:
         req = urllib.request.Request(url, headers=arxiv_request_headers(METADATA_SETTINGS["user_agent"]))
         with urllib.request.urlopen(
@@ -137,7 +151,6 @@ def enrich_file(path: Path, ai_results: dict) -> bool:
                     if k not in paper:
                         paper[k] = v
                         paper_changed = True
-                time.sleep(METADATA_SETTINGS["paper_interval"])
 
             # Hugging Face metadata.
             if "upvotes" not in paper or "projectPage" not in paper:

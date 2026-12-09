@@ -44,5 +44,6 @@ def test_enrichment_uses_verified_tls_and_runtime_identity(monkeypatch):
         return Response()
 
     monkeypatch.setattr(enrich_data.urllib.request, "urlopen", opener)
+    monkeypatch.setattr(enrich_data, "wait_for_arxiv_slot", lambda: None)
     assert enrich_data.fetch_arxiv_meta("2601.12345v1")["abstract"] == "Test abstract."
     assert len(calls) == 1

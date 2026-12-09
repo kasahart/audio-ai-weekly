@@ -499,6 +499,7 @@ export default function App() {
         <div style={{ marginTop: 22, fontSize: 12, color: '#94a3b8', letterSpacing: 0.2,
           borderTop: '1px solid #1e293b', paddingTop: 14, lineHeight: 1.8 }}>
           <div>{t(lang).footer}</div>
+          <div style={{ marginTop: 8 }}>{t(lang).dataSources}</div>
           <div style={{ marginTop: 8 }}><strong>{t(lang).arxivAcknowledgementLabel}:</strong>{' '}
             {t(lang).arxivAcknowledgement}</div>
         </div>

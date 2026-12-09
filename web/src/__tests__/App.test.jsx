@@ -48,6 +48,7 @@ describe('App feature integration', () => {
     expect(await screen.findByRole('heading', { name: FEATURE.title })).toBeInTheDocument()
     expect(screen.getByText('AI生成（タイトル・抄録ベース）・人手未校閲')).toBeInTheDocument()
     expect(screen.getByText(/Thank you to arXiv for use of its open access interoperability/)).toBeInTheDocument()
+    expect(screen.getByText(/引用数: Semantic Scholar/)).toBeInTheDocument()
     expect(fetch).toHaveBeenCalledWith('./data/features/index.json')
   })
 
