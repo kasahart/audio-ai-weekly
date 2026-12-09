@@ -66,3 +66,46 @@ def test_enrichment_does_not_write_fields_for_empty_failure_result(tmp_path):
     saved_paper = json.loads(path.read_text())["categories"][0]["papers"][0]
     assert changed is False
     assert "proposedMethod" not in saved_paper
+
+
+def test_arxiv_request_interval_honours_terms_of_use():
+    assert enrich_data.ARXIV_REQUEST_INTERVAL >= 3.0
+
+
+def test_arxiv_calls_are_spaced_by_request_interval(monkeypatch):
+    now = [100.0]
+    sleeps = []
+
+    def sleep(seconds):
+        sleeps.append(seconds)
+        now[0] += seconds
+
+    monkeypatch.setattr(enrich_data, "_last_arxiv_request", None)
+    enrich_data.wait_for_arxiv_slot(clock=lambda: now[0], sleep=sleep)
+    now[0] += 1.0  # other metadata APIs ran in between
+    enrich_data.wait_for_arxiv_slot(clock=lambda: now[0], sleep=sleep)
+    now[0] += 5.0
+    enrich_data.wait_for_arxiv_slot(clock=lambda: now[0], sleep=sleep)
+
+    assert sleeps == [enrich_data.ARXIV_REQUEST_INTERVAL - 1.0]
+
+
+def test_enrichment_waits_before_each_arxiv_request(tmp_path, monkeypatch):
+    events = []
+    monkeypatch.setattr(enrich_data, "wait_for_arxiv_slot", lambda: events.append("wait"))
+
+    def offline_urlopen(request, *args, **kwargs):
+        if "export.arxiv.org" in request.full_url:
+            events.append("arxiv")
+        raise OSError("offline")
+
+    monkeypatch.setattr(enrich_data.urllib.request, "urlopen", offline_urlopen)
+    monkeypatch.setattr(enrich_data.time, "sleep", lambda _s: None)
+    papers = [{"id": f"2601.0000{i}", "upvotes": None, "projectPage": None, "citationCount": None}
+              for i in range(2)]
+    path = tmp_path / "week.json"
+    path.write_text(json.dumps({"categories": [{"papers": papers}]}))
+
+    enrich_data.enrich_file(path, {})
+
+    assert events == ["wait", "arxiv", "wait", "arxiv"]
