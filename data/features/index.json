@@ -1,6 +1,37 @@
 {
   "features": [
     {
+      "slug": "2026-12-22-debate-full-duplex-speech-dialogue-architectures",
+      "type": "debate",
+      "date": "2026-12-22",
+      "readTimeMinutes": 9,
+      "readTimeMinutesEn": 5,
+      "sourceCount": 8,
+      "title": "全二重音声対話システムにおけるアーキテクチャ、メモリ制御、およびデプロイの現実",
+      "titleEn": "Architectures, Memory Control, and Deployment Realities in Full-Duplex Speech Dialogue Systems",
+      "dek": "デュアルストリームのメモリ管理、実行時の制約、評価手法を検証し、全二重音声AIにおける主要な設計トレードオフを探求する。",
+      "dekEn": "An exploration of the core design trade-offs in full-duplex speech AI, examining dual-stream memory management, runtime constraints, and evaluation methodologies.",
+      "file": "2026-12-22-debate-full-duplex-speech-dialogue-architectures.json",
+      "topicKey": "full-duplex-speech-dialogue-architectures",
+      "searchTerms": [
+        "full-duplex speech models",
+        "full-duplex voice agents",
+        "full-duplex language model",
+        "full-duplex speech-to-speech dialogue"
+      ],
+      "sourcePaperIds": [
+        "2612.29415",
+        "2612.28911",
+        "2612.28729",
+        "2612.23558",
+        "2612.14829",
+        "2603.13686",
+        "2609.09420",
+        "2610.00272"
+      ],
+      "generatedAt": "2026-12-22T09:51:35.221926+00:00"
+    },
+    {
       "slug": "2026-12-08-primer-conversational-pretraining-and-efficient-decoding-in-speech-generation",
       "type": "primer",
       "date": "2026-12-08",
@@ -337,5 +368,5 @@
       "generatedAt": "2026-07-16T03:02:00.739750+00:00"
     }
   ],
-  "generatedAt": "2026-12-08T03:09:42.815146+00:00"
+  "generatedAt": "2026-12-22T09:51:35.221926+00:00"
 }

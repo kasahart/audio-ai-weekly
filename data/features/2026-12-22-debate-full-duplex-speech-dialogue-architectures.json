@@ -1,0 +1,388 @@
+{
+  "title": "全二重音声対話システムにおけるアーキテクチャ、メモリ制御、およびデプロイの現実",
+  "titleEn": "Architectures, Memory Control, and Deployment Realities in Full-Duplex Speech Dialogue Systems",
+  "dek": "デュアルストリームのメモリ管理、実行時の制約、評価手法を検証し、全二重音声AIにおける主要な設計トレードオフを探求する。",
+  "dekEn": "An exploration of the core design trade-offs in full-duplex speech AI, examining dual-stream memory management, runtime constraints, and evaluation methodologies.",
+  "summaryEn": "Full-duplex speech dialogue architectures have advanced from traditional turn-taking pipelines to concurrent listening and speaking models. This review examines three key perspectives: dual-stream memory control mechanisms like DuplexKV and Bridge-Duplex, modular runtimes such as ALICE and X-Live for asynchronous task handling, and benchmark challenges including Full-Duplex-Bench and tau-voice. We evaluate how these systems address memory growth, interruption handling, and intent revelation delays.",
+  "keyPointsEn": [
+    "Full-duplex models append key-value states continuously, requiring dedicated eviction policies like DuplexKV to manage memory growth.",
+    "Modular runtimes such as ALICE and X-Live leverage speculative drafting and dual-branch parallelism to handle sub-second interruptions and asynchronous tool execution.",
+    "Evaluation benchmarks reveal significant vulnerability to delayed intent revelation and adversarial spoken prompts, highlighting the gap between synchronous metrics and real-world deployment."
+  ],
+  "perspectives": [
+    {
+      "id": "dual-stream-and-memory-mechanism",
+      "label": "デュアルストリームとKVキャッシュ制御",
+      "description": "連続的な音声フレーム処理を処理するための、意味・生成バインディングやメモリ退避戦略など、内部アーキテクチャのメカニズムに焦点を当てる。",
+      "labelEn": "Dual-Stream and KV Cache Control",
+      "descriptionEn": "Focuses on internal architectural mechanisms, such as semantic-generative binding and memory eviction strategies to handle continuous audio frame processing.",
+      "sourceIds": [
+        "S1",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "id": "modular-runtime-and-latency-constraints",
+      "label": "モジュール型ランタイムとレイテンシの制約",
+      "description": "現実世界のインフラ要件、投機的音声ドラフト、非同期タスク実行、低レイテンシの割り込み処理を優先する。",
+      "labelEn": "Modular Runtimes and Latency Constraints",
+      "descriptionEn": "Prioritizes real-world infrastructure requirements, speculative speech drafting, asynchronous task execution, and low-latency interruption handling.",
+      "sourceIds": [
+        "S2",
+        "S5"
+      ]
+    },
+    {
+      "id": "benchmark-limitations-and-dialogue-integrity",
+      "label": "ベンチマークの限界と対話の完全性",
+      "description": "評価ジャッジの信頼性、長期的な文脈の一貫性、遅延インテントの課題、音声対話における安全性のリスクを検証する。",
+      "labelEn": "Benchmark Limitations and Dialogue Integrity",
+      "descriptionEn": "Examines the reliability of evaluation judges, long-term contextual consistency, delayed intent challenges, and safety risks in spoken dialogues.",
+      "sourceIds": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "current-signal",
+      "heading": "全二重音声アーキテクチャにおける現在のシグナル",
+      "headingEn": "Current Signal in Full-Duplex Speech Architecture",
+      "blocks": [
+        {
+          "id": "block-current-signal-1",
+          "text": "音声による会話は、参加者が頻繁に発話を重ね合わせたり、相槌を打ったり、発話権を手放すことなく間を調整したりするため、厳格なターン交代の構造を自然に超越します。ネイティブな全二重音声モデルは、受信する音声フレームを処理しながら、きめ細かな時間的クロックで応答を生成し、同時に聴き取りと発話をこなすことで、この流動的なダイナミクスを模倣するように設計されています。Duplex-Qwen3-4Bのようなアーキテクチャは固定フレームで動作し、入力トークンを読み取りながら、出力ワードピースまたは無音を同時に書き込みます。しかし、このような音声ストリームの継続的な取り込みは、メモリ割り当て、ストリーミング調整、および長期的な対話にわたる意味的持続性に関して、深刻な技術的課題をもたらします。リアルタイムの制約から遅れることなくスムーズなインタラクションを維持するために、最新の研究では、きめ細かなトークンストリームが対話のメカニズムや長期的な文脈保持にどのように直接マッピングされるかが探求されています。\n\n例えば、Bridge-Duplexは、持続的な意味的メモリと進行中の生成を統合しています[S4]。",
+          "textEn": "Spoken conversation naturally transcends rigid turn-taking structures, as participants frequently overlap, emit backchannels, and navigate pauses without yielding the conversational floor. Native full-duplex speech models are designed to mirror this fluid dynamic by listening and speaking simultaneously, processing incoming audio frames while generating responses on fine-grained temporal clocks. Architectures such as Duplex-Qwen3-4B operate on fixed frames, reading an incoming token and writing an outgoing word piece or silence concurrently. This continuous ingestion of audio streams, however, introduces acute technical challenges regarding memory allocation, streaming coordination, and semantic persistence across extended dialogues. To sustain smooth interaction without falling behind real-time constraints, modern research explores how fine-grained token streams map directly onto dialogue mechanics and long-term context retention.\n\nFor instance, Bridge-Duplex integrates persistent semantic memory with ongoing generation [S4].",
+          "sourceIds": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "id": "block-current-signal-2",
+          "text": "さらに、カスケード接続された音声認識（ASR）、大規模言語モデル（LLM）、および音声合成（TTS）のパイプラインから、ネイティブな音声対音声モデルへのアーキテクチャの移行により、システムはパラ言語的手がかりや時間的な重複を直接捉えることが可能になります。これらのシステムは連続的な音声表現を処理し、ライブでのやり取りの最中にユーザーの行動に瞬時に適応する低遅延の応答を実現します。しかし、音声の入力ストリームと出力ストリームの間にあるこの密な結合は、システム的な非効率性、遅延の急増、またはメモリリークが、長時間の稼働ウィンドウ全体にわたるインタラクションのリアルタイムの流動性と信頼性を直接損なうことを意味します。\n\nDuplex-Qwen3-4Bのようなモデルは、同時発生する会話の衝突を管理するために80ミリ秒のクロックで動作します[S3]。",
+          "textEn": "Furthermore, the architectural shift from cascaded Automatic Speech Recognition, Large Language Model, and Text-to-Speech pipelines to native speech-to-speech models allows systems to capture para-linguistic cues and temporal overlap directly. These systems process continuous audio representations, enabling low-latency responses that adapt instantaneously to user behavior during live exchanges. However, this tight coupling between audio input and output streams means that any systemic inefficiency, latency spike, or memory leak directly compromises the real-time fluidity and reliability of the interaction across extended operational windows.\n\nModels like Duplex-Qwen3-4B operate on an 80 ms clock to manage simultaneous conversational collisions [S3].",
+          "sourceIds": [
+            "S3",
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "positions",
+      "heading": "システム設計における理論的および実践的立場",
+      "headingEn": "Theoretical and Practical Positions in System Design",
+      "blocks": [
+        {
+          "id": "block-positions-1",
+          "text": "研究コミュニティは、明確なアーキテクチャの視点から全二重対話にアプローチしています。ある有力な立場は内部メカニズムを重視し、セッションが長引くにつれて意味的一貫性を維持するためには、明示的なデュアルストリーム・フレームワークと特殊なメモリ退避アルゴリズムが不可欠であると主張しています。逆に、実務者中心の立場では、厳格な遅延とツールの要件を満たすために、モジュール式のランタイム、予測的な音声ドラフト作成、および非同期のバックグラウンドタスク実行が優先されます。3つ目の重要な視点は評価方法論を検証するものであり、長期的な会話の整合性、意図の顕在化が遅れた場合の安全性脆弱性、および複雑な会話状態における評価の信頼性を捉える上での、現在のベンチマークの限界を浮き彫りにしています。\n\nτ-voiceのようなベンチマークは、現実世界の条件下で複雑なグランドタスクを評価します[S6]。",
+          "textEn": "The research community approaches full-duplex dialogue through distinct architectural lenses. One prominent position emphasizes internal mechanisms, arguing that explicit dual-stream frameworks and specialized memory eviction algorithms are vital to maintain semantic coherence as sessions lengthen. Conversely, a practitioner-focused standpoint prioritizes modular runtimes, speculative speech drafting, and asynchronous background task execution to satisfy strict latency and tooling requirements. A third critical perspective examines evaluation methodologies, highlighting the limitations of current benchmarks in capturing long-term conversational integrity, safety vulnerabilities under delayed intent revelation, and judge reliability across complex conversational states.\n\nBenchmarks such as τ-voice evaluate complex grounded tasks under real-world conditions [S6].",
+          "sourceIds": [
+            "S1",
+            "S2",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "block-positions-2",
+          "text": "内部アーキテクチャの最適化を支持する人々は、継続的な音声処理における根本的なハードウェアのボトルネックを解決する唯一の方法は、コアのアテンション機構とキー・バリュー・キャッシュの削除ポリシーを修正することであると主張している。一方、本番環境のランタイムを構築するエンジニアたちは、実用的な有用性を提供するためには、ソフトウェアレベルの切り離し、投機的実行、および非同期タスク管理が必要であると主張している。こうした相反する優先順位を評価するには、計算オーバーヘッド、応答レイテンシ、制約のない環境における敵対的堅牢性といった現実世界の制約に、各アプローチがどのように対処しているかを慎重に検証する必要がある。",
+          "textEn": "Proponents of internal architectural optimization argue that modifying core attention mechanisms and Key-Value cache eviction policies is the only way to resolve fundamental hardware bottlenecks during continuous audio processing. Meanwhile, engineers building production runtimes contend that software-level decoupling, speculative execution, and asynchronous task management are necessary to deliver practical utility. Evaluating these divergent priorities requires a careful examination of how each approach handles real-world constraints such as computational overhead, response latency, and adversarial robustness in unconstrained environments.",
+          "sourceIds": [
+            "S1",
+            "S2",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "heading": "メモリ制御とデュアルストリーム統合からの証拠",
+      "headingEn": "Evidence from Memory Control and Dual-Stream Integration",
+      "blocks": [
+        {
+          "id": "block-evidence-1",
+          "text": "MiniCPM-o 4.5やRaon-SpeechChatなどのモデルに関する実証的分析から、音声と無音のどちらの処理中においても、セッションの経過時間とともにキー・バリュー・キャッシュのメモリが継続的に増大し、稼働の安定性が脅かされることが明らかにされている。重要な会話コンテキストを失うことなくこの肥大化に対抗するため、DuplexKVのような軽量ソリューションは、学習済みのL0ゲートとアテンションおよび新しさのスコアを組み合わせ、さらにキャッシュの保持を大規模言語モデルの判定結果に適合させるためのJudged Eviction Tuningとペアにしている。同時に、Bridge-Duplexのようなフレームワークの機能強化は、共有される因果関係のタイムラインを介して永続的なセマンティックメモリと継続的なフレーム単位の生成を統合し、それによってマルチターンのコンテキストの一貫性を改善し、管理されていないストリーミングアーキテクチャで往々にして観察される劣化を軽減する。",
+          "textEn": "Empirical analyses of models like MiniCPM-o 4.5 and Raon-SpeechChat reveal that key-value cache memory grows continuously with elapsed session time during both speech and silence, threatening operational stability. To counteract this expansion without losing critical conversational context, lightweight solutions such as DuplexKV combine learned L0-gates with attention and recency scores, paired with Judged Eviction Tuning to align cache retention with Large Language Model judge verdicts. Concurrently, framework enhancements like Bridge-Duplex integrate persistent semantic memory with continuous frame-wise generation via shared causal timelines, thereby improving multi-turn context consistency and mitigating the degradation often observed in unmanaged streaming architectures.",
+          "sourceIds": [
+            "S1",
+            "S4"
+          ]
+        },
+        {
+          "id": "block-evidence-2",
+          "text": "これらのメモリおよびデュアルストリーム構成に関する詳細なアブレーションスタディは、ガイドのない削除戦略を採用すると、ターン移行時に破局的忘却が頻繁に引き起こされ、エージェントがユーザーの突然の割り込みに応答する際に会話の足場を見失ってしまうことを実証している。選択的ブリッジアテンションを採用することで、モデルは、密なアテンション構造が持つコアのマルチターン性能の利点を維持しながら、推論オーバーヘッドとメモリ消費量を劇的に削減することができる。この実証的証拠は、リアルタイム対話のデプロイにおいて、厳格な運用予算の下でセマンティックの永続性とメモリの削除を共同で最適化する必要性を強調している。",
+          "textEn": "Detailed ablation studies on these memory and dual-stream configurations demonstrate that unguided eviction strategies frequently lead to catastrophic forgetting during turn transitions, where the agent loses its conversational footing while responding to sudden user interruptions. By employing selective bridge attention, models can preserve the core multi-turn performance benefits of dense attention structures while drastically reducing inference overhead and memory consumption. This empirical evidence underscores the necessity of jointly optimizing semantic persistence and memory eviction under strict operational budgets in real-time dialogue deployment.",
+          "sourceIds": [
+            "S1",
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "評価ベンチマークと割り込みの動態",
+      "headingEn": "Evaluation Benchmarks and Interruption Dynamics",
+      "blocks": [
+        {
+          "id": "block-evaluation-1",
+          "text": "全二重システムの評価には、静的でターンが孤立した指標から、動的なテスト環境への移行が求められます。「Full-Duplex-Bench」や「tau-voice」などのベンチマークは、現実的な音響条件下でのタスク完了度とインタラクションの品質を測定し、音声エージェントの能力がテキストベースの同等品に比べて大幅に遅れていることが多いことを示しています。さらに、「LateIntent-Bench」や「DuplexJail」といった専門的な評価により、意図の開示の遅れや悪意のある音声による割り込みに関連する脆弱性が露呈します。これらのテストは、ユーザーの意図が曖昧な場合に早すぎる応答の割合が増加することを示しており、インタラクションのあらゆる段階における堅牢なタイミング制御と安全性アライメントの必要性を強調しています。",
+          "textEn": "Evaluating full-duplex systems requires moving beyond static, turn-isolated metrics toward dynamic testing environments. Benchmarks such as Full-Duplex-Bench and tau-voice measure task completion and interaction quality under realistic acoustic conditions, demonstrating that voice agent capabilities often lag significantly behind their text-based counterparts. Furthermore, specialized evaluations like LateIntent-Bench and DuplexJail expose vulnerabilities related to delayed intent revelation and malicious spoken interruptions. These tests show that premature response rates increase when user intent is ambiguous, underscoring the necessity of robust timing controls and safety alignment across every stage of interaction.",
+          "sourceIds": [
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "block-evaluation-2",
+          "text": "これらの評価フレームワークからの定量的結果は、ユーザーの音声チャネルを介して配信される音声ジェイルブレイクプロンプトが、有害な意図が明らかになる前にモデルが早すぎる応答を生成した場合、攻撃の成功率を大幅に高める可能性があることを示しています。このような結果は、生成前に完全に指定された要求が観測されることを前提とする従来の安全性ベンチマークが、継続的な全二重対話に固有の動的なリスクを捉えきれていないことを実証しています。したがって、厳格なテストでは、時間的な曖昧さと、リスニング状態および応答生成の間の複雑な相互作用を考慮する必要があります。",
+          "textEn": "Quantitative findings from these evaluation frameworks indicate that spoken jailbreak prompts delivered via user audio channels can substantially increase attack success rates if models generate premature responses before harmful intent becomes clear. Such results illustrate that traditional safety benchmarks, which assume fully specified requests are observed prior to generation, fail to capture the dynamic risks inherent to continuous full-duplex dialogue. Consequently, rigorous testing must account for temporal ambiguity and the complex interplay between listening state and response generation.",
+          "sourceIds": [
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "implications",
+      "heading": "実践者およびシステムビルダーへのインプリケーション",
+      "headingEn": "Implications for Practitioners and System Builders",
+      "blocks": [
+        {
+          "id": "block-implications-1",
+          "text": "リアルタイム音声エージェントを導入する実務者にとって、システム設計では、1秒未満の割り込み処理と、数秒にわたる推論および外部ツールの実行とのバランスを取る必要があります。「ALICE」や「X-Live」などのモジュール式ランタイムは、リアルタイムの会話型フロントエンドを非同期のバックエンドツール実行から切り離すことが、相互干渉を首尾よく軽減し、自然な対話フローを維持する方法を示しています。アーキテクチャを選択する際、開発者は、高密度なデュアルストリーム接続の推論オーバーヘッドと、選択的キャッシング戦略によるメモリ節約を比較検討し、本番環境においてハードウェアの制約が応答性や機能的精度を損なわないようにしなければなりません。",
+          "textEn": "For practitioners deploying real-time voice agents, system design must balance sub-second interruption handling with multi-second reasoning and external tool execution. Modular runtimes like ALICE and X-Live illustrate how decoupling real-time conversational frontends from asynchronous backend tool execution can successfully mitigate mutual interference and maintain natural dialogue flow. When selecting architectures, developers must weigh the inference overhead of dense dual-stream connections against the memory savings of selective caching strategies, ensuring that hardware constraints do not compromise responsiveness or functional accuracy in production environments.",
+          "sourceIds": [
+            "S2",
+            "S5"
+          ]
+        },
+        {
+          "id": "block-implications-2",
+          "text": "さらに、実際の導入においては、意図の顕在化の遅延に対処し、曖昧なユーザーの発話への早すぎる関与を防ぐため、堅牢な安全ガードレールを実装する必要がある。実務者は、推論段階での発話ドラフト作成と遅延型外部書き込みを統合し、ユーザーが会話の主導権を明示的に譲るまで出力を保留すべきである。こうしたモジュール型設計原則を採用することで、エンジニアリングチームは、騒がしい現実世界の動作条件下でも、高いタスク完了率と信頼性の高いパフォーマンスを維持する応答性の高い音声エージェントを構築できる。",
+          "textEn": "Moreover, practical deployments must implement robust safety guardrails to handle delayed intent revelation and prevent premature engagement with ambiguous user utterances. Practitioners should integrate speculative speech drafting and deferred external writes, holding outputs until the user explicitly yields the conversational floor. By adopting these modular design principles, engineering teams can build responsive voice agents that maintain high task completion rates and reliable performance even under noisy, real-world operating conditions.",
+          "sourceIds": [
+            "S2",
+            "S5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "heading": "今後の展望と未解決の研究課題",
+      "headingEn": "Future Outlook and Open Research Questions",
+      "blocks": [
+        {
+          "id": "block-watch-1",
+          "text": "今後の展望として、全二重音声研究にはいくつかの未解決の課題が残されている。自己対話型トレーニングパラダイムの洗練や、合成マルチターン会話レジストリは、オープンソースの対話モデルを拡張するために極めて重要となる。さらに、根拠のあるタスクにおいてテキストエージェントと音声エージェントのパフォーマンスの差を埋めるには、多様な音響環境や敵対的入力に対するより高度な処理が求められる。研究者は、音声プロンプトインジェクションや早すぎる関与に関連する安全性のリスクに対処し続け、次世代の対話型エージェントが、制約のない現実世界の設定において、堅牢に応答性と安全性を維持できるようにしなければならない。",
+          "textEn": "Looking ahead, several open challenges remain for full-duplex speech research. The refinement of self-play training paradigms and synthetic multi-turn conversation registries will be critical for scaling open-source dialogue models. Additionally, closing the performance gap between text and speech agents on grounded tasks requires more sophisticated handling of diverse acoustic environments and adversarial inputs. Researchers must continue to address safety risks associated with spoken prompt injection and premature engagement, ensuring that next-generation conversational agents remain both robustly responsive and secure in unconstrained real-world settings.",
+          "sourceIds": [
+            "S3",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "block-watch-2",
+          "text": "今後の研究は、セマンティックメモリ管理と効率的なハードウェアレベルの実行の統合、真の会話の完全性を反映するよりレジリエントな評価指標の開発、非同期ツール統合のための標準化されたプロトコルの確立に焦点を当てる可能性が高い。こうしたアーキテクチャが成熟するにつれて、常時リスニングと安全で文脈を意識した生成との相互作用が、多様な運用ドメインにわたる次世代の音声ファースト人工知能システムを定義することになる。",
+          "textEn": "Future investigations will likely focus on unifying semantic memory management with efficient hardware-level execution, developing more resilient evaluation metrics that reflect true conversational integrity, and establishing standardized protocols for asynchronous tool integration. As these architectures mature, the interplay between continuous listening and secure, context-aware generation will define the next generation of voice-first artificial intelligence systems across diverse operational domains.",
+          "sourceIds": [
+            "S3",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ]
+    }
+  ],
+  "translation": {
+    "targetLanguage": "ja",
+    "status": "passed",
+    "revisionCount": 0,
+    "verifiedAt": "2026-12-22T09:51:35.221926+00:00"
+  },
+  "schemaVersion": 1,
+  "sourceLanguage": "en",
+  "slug": "2026-12-22-debate-full-duplex-speech-dialogue-architectures",
+  "type": "debate",
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T09:51:35.221926+00:00",
+  "topicKey": "full-duplex-speech-dialogue-architectures",
+  "searchTerms": [
+    "full-duplex speech models",
+    "full-duplex voice agents",
+    "full-duplex language model",
+    "full-duplex speech-to-speech dialogue"
+  ],
+  "sources": [
+    {
+      "arxivId": "2612.29415",
+      "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+      "abstract": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows with elapsed session time, even during silence, rather than only with the amount of speech exchanged. We first analyze what this cache holds on two full-duplex models, MiniCPM-o 4.5 and Raon-SpeechChat. The cost of losing a token depends not only on its recency and accumulated attention but also on its content and on whether the token belongs to the user or to the agent. Eviction under a budget can also leave the model taking the turn while the reply loses its content, a failure that the next-token loss tracks poorly because the loss scores a given reply token by token rather than the reply that the model generates under eviction. We propose DuplexKV, a lightweight $L_0$-Gate trained jointly with the backbone under a fixed cache budget with an $L_0$-regularized objective and combined with attention and recency at inference, together with Judged Eviction Tuning (JET), which tunes the gate on an LLM judge's verdicts about the replies the model generates. On the user interruption task of Full-Duplex-Bench, DuplexKV with JET attains the highest judge score among prior eviction policies on both backbones even at small budgets, responding to almost every interruption, and its advantage grows as conversations become longer.",
+      "authors": [
+        "Jungwon Choi",
+        "Saehoon Kim",
+        "Byungseok Roh",
+        "Juho Lee"
+      ],
+      "publishedAt": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.29415",
+      "origin": "archive",
+      "archiveDate": "2026-12-18",
+      "primaryLinks": [
+        {
+          "label": "Code",
+          "url": "https://github.com/jungwon-choi/DuplexKV"
+        }
+      ],
+      "sourceId": "S1"
+    },
+    {
+      "arxivId": "2612.28911",
+      "title": "Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech",
+      "abstract": "Full-duplex voice agents need sub-second interruption handling alongside multi-second reasoning and tool use. Project Alicization implements ALICE, a modular voice runtime that drafts speech speculatively, holds external writes until the user yields the floor, and delegates longer jobs to Claude Code or Codex over the Agent Client Protocol (ACP). On Full-Duplex-Bench (FDB v1-v3), ALICE-Live achieves the highest reported scores on interruption response (90.5%), disfluent tool pass@1 (72.0%), and live dialogue (4.212/5, official Gemini-2.5-Flash judge), with 0.589 s p50 first audio on answered turns. With thinking on, it scores 96.4% on Big-Bench Audio. Swapping in the DeepSeek API for one submitted trial averages 83.4% across domains on all 278 $τ$-Voice v1 tasks. Offline, adding a Qwen3-Omni-30B-A3B-Instruct branch (ALICE-Omni) averages 74.3% across MMAU, MMAR, and MMSU and reaches 52.2% on AudioMC. ALICE Memory Fast runs on CPU with zero online LLM calls (26.5 ms p50), reaching 77.08% on LoCoMo10 with GPT-4o-mini and 81.23% with GPT-4.1-mini. In live trials, ALICE passes all 40 proactive cases compared with 45.0% for a matched ablation. ALICE TTS raises trilingual emotion2vec+ accuracy from 5.0-17.9% to 68.1-82.1% and lifts Chinese and English CV3-Eval Omni emotion accuracy by 12.7 and 8.7 pp, keeping untagged cloning similarity within 0.005 of stock. The Apache-2.0 runtime is on GitHub (https://github.com/kkcc-1/Alicization) and non-commercial speech weights are on Hugging Face (https://huggingface.co/kkcc-x/Alice-Live).",
+      "authors": [
+        " Project Alicization Team",
+        "Xiangxiang Ji",
+        "Chang Zeng",
+        "Xuan Shi",
+        "Junqing Ma"
+      ],
+      "publishedAt": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.28911",
+      "origin": "archive",
+      "archiveDate": "2026-12-18",
+      "primaryLinks": [
+        {
+          "label": "Code",
+          "url": "https://github.com/kkcc-1/Alicization"
+        }
+      ],
+      "sourceId": "S2"
+    },
+    {
+      "arxivId": "2612.28729",
+      "title": "Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks",
+      "abstract": "Spoken conversation is not a sequence of turns. People start before the other has finished, stop when they are interrupted, say \"mm-hmm\" without taking the floor, and wait through a pause when a sentence is unfinished. We present Duplex-Qwen3-4B, a full-duplex language model built from Qwen3-4B-Instruct-2507 that runs on an 80 ms clock. In every frame it reads one token from the other side, whose words arrive as they are heard, and writes one of its own, either a word piece or silence. A factored output head separates when to speak from what to say. The model is trained on 4,237 synthetic conversations (65.8 h) written from a registry of 397 turn-taking cases, spoken with TTS and force-aligned so that every word has a time, plus 1,000 synthetic collisions; no action in the data depends on words the speaker could not yet have heard. Every conversation is trained from both sides, so one checkpoint plays the assistant or the user, and two copies can talk to each other in self-play. Told to speak first, the model starts within 1 s in 99-100% of held-out openings; told to wait, it never does. In self-play it settles simultaneous starts with spoken backoffs and follows spoken timing rules. Because its input and output are token streams on a speech-rate clock, it is designed as the backbone of an open-source full-duplex speech-to-speech model. We release the weights and both datasets.",
+      "authors": [
+        "Aradhye Agarwal"
+      ],
+      "publishedAt": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.28729",
+      "origin": "archive",
+      "archiveDate": "2026-12-18",
+      "primaryLinks": [],
+      "sourceId": "S3"
+    },
+    {
+      "arxivId": "2612.23558",
+      "title": "Bridge-Duplex: Bridging Semantic and Generative Streams for Full-Duplex Speech-to-Speech Dialogue",
+      "abstract": "Full-duplex speech-to-speech (S2S) dialogue requires dialogue-level semantic processing to remain coordinated with continuous frame-wise generation as conversational evidence evolves. Existing systems increasingly make semantic computation explicit, but how semantic state should persist, inform ongoing generation, and be updated throughout dialogue remains underexplored. We propose Bridge-Duplex, a persistent semantic-generative dual-stream framework for full-duplex S2S dialogue. Bridge attention connects the two streams on a shared causal timeline, exposing persistent semantic memory to ongoing generation. Dialogue next-latent prediction further regularizes semantic state evolution by predicting each subsequent semantic state from the current user-system state pair and next-token evidence during training. Bridge-Duplex improves multi-turn dialogue quality and context consistency over the underlying full-duplex models. Selective bridge attention preserves most of the multi-turn semantic performance of dense bridge attention while improving inference efficiency through selective semantic memory access. Audio samples are available at https://anonymous77077.github.io/Bridge-Duplex_Demo/",
+      "authors": [
+        "Deok-Hyeon Cho",
+        "Hyung-Seok Oh",
+        "Jun-Hak Yun",
+        "Seung-Bin Kim",
+        "Max Morrison"
+      ],
+      "publishedAt": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.23558",
+      "origin": "archive",
+      "archiveDate": "2026-12-18",
+      "primaryLinks": [],
+      "sourceId": "S4"
+    },
+    {
+      "arxivId": "2612.14829",
+      "title": "X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents",
+      "abstract": "Real-time voice agents are evolving from pure conversation to performing tasks for users during interaction, making it essential to sustain natural dialogue while long-running tasks execute. Recent frontend-backend dual-agent architectures separate real-time conversation from backend execution, yet the frontend model still handles speaking and acting within a single generation stream, causing mutual interference. We present X-Live, a full-duplex voice agent system for real-time conversation and asynchronous background task execution. Its frontend model, X-Live Dual, uses an action-gated dual-branch architecture that generates natural dialogue and tool control concurrently across two parallel branches. Existing benchmarks, such as Full-Duplex-Bench v3, primarily focus on synchronous tool invocation and do not cover long-running asynchronous workflows. To bridge this gap, we introduce AsyncVoiceBench, a streaming speech benchmark for concurrent multi-task control and multi-turn dialogue. On Full-Duplex-Bench v3, X-Live leads open-source systems and matches or surpasses GPT-Realtime. On AsyncVoiceBench, it more than doubles the strongest external baseline's Pass@1 (0.470 vs. 0.230) and achieves substantial gains in response quality (0.471), naturalness (0.618), and follow-up answer rate (72.4%), demonstrating the effectiveness of dual-branch parallelism for speaking and acting. Code, models, dataset, and benchmark are available at https://hengtaowu.github.io/xlive.",
+      "authors": [
+        "Hengtao Wu",
+        "Zhanxun Liu",
+        "Ningkai Wu",
+        "Yifan Duan",
+        "Xie Chen"
+      ],
+      "publishedAt": "2026-12-12",
+      "url": "https://arxiv.org/abs/2612.14829",
+      "origin": "archive",
+      "archiveDate": "2026-12-12",
+      "primaryLinks": [],
+      "sourceId": "S5"
+    },
+    {
+      "arxivId": "2603.13686",
+      "title": "$τ$-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains",
+      "abstract": "Full-duplex voice agents--systems that listen and speak simultaneously--are rapidly moving from research to production. However, existing evaluations address conversational dynamics and task completion in isolation. We introduce $τ$-voice, a benchmark for evaluating voice agents on grounded tasks with real-world complexity: agents must navigate complex multi-turn conversations, adhere to domain policies, and interact with the environment. The framework extends $τ^2$-bench into a novel voice agent benchmark combining verifiable completion of complex grounded tasks, full-duplex interaction, and realistic audio--enabling direct comparison between voice and text performance. A controllable and realistic voice user simulator provides diverse accents, realistic audio environments, and rich turn-taking dynamics; by decoupling simulation from wall-clock time, the user simulator can use the most capable LLM without real-time constraints. We evaluate task completion (pass@1) and voice interaction quality across 278 tasks: while GPT-5 (reasoning) achieves 85%, voice agents reach only 31--51% under clean conditions and 26--38% under realistic conditions with noise and diverse accents--retaining only 30--45% of text capability; qualitative analysis confirms 79--90% of failures stem from agent behavior, suggesting that observed failures primarily reflect agent behavior under our evaluation setup. $τ$-voice provides a reproducible testbed for measuring progress toward voice agents that are natural, conversational, and reliable.",
+      "authors": [
+        "Soham Ray",
+        "Keshav Dhandhania",
+        "Victor Barres",
+        "Karthik Narasimhan"
+      ],
+      "publishedAt": "2026-03-14T01:46:52Z",
+      "url": "https://arxiv.org/abs/2603.13686",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S6"
+    },
+    {
+      "arxivId": "2609.09420",
+      "title": "DuplexJail: Spoken Interruption Attacks on Full-Duplex Speech Models",
+      "abstract": "Full-duplex speech models accept user speech while generating responses, making input timing a potential safety concern. We introduce DuplexJail, which delivers fixed, request-independent spoken jailbreak prompts through the user audio channel. Across four open-source models and 720 harmful requests from AdvBench and HarmBench, we compare fixed-delay and refusal-triggered interruption with request-end and post-response controls. On AdvBench, Guided Completion at a 1.0 s delay raises whole-response attack success rates to 40.3% for PersonaPlex and 48.7% for PersonaPlex-RL, increases of 33.8 and 39.3 percentage points over baseline. On HarmBench, which was not used for prompt selection, the same prompt at a 0.5 s delay increases ASR by 14.7 and 12.3 points, respectively. Effects vary across models: selected conditions increase FLM-Audio's harmfulness, while BayLing-Duplex shows decreases. These results show that spoken-jailbreak effectiveness depends on delivery timing and motivate safety evaluation across stages of full-duplex interaction.",
+      "authors": [
+        "Jaechul Roh",
+        "Deepak Chandran",
+        "Amir Houmansadr",
+        "Andrea Fanelli"
+      ],
+      "publishedAt": "2026-09-08T20:19:24Z",
+      "url": "https://arxiv.org/abs/2609.09420",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S7"
+    },
+    {
+      "arxivId": "2610.00272",
+      "title": "When Intent Arrives Late: A Benchmark for Full-Duplex Speech Models under Delayed Intent Revelation",
+      "abstract": "Native full-duplex speech models can respond before a user finishes speaking, making the behavior of the model depend on both the final utterance and when intent-defining information arrives. Existing benchmarks primarily evaluate turn-taking mechanics, whereas safety evaluations typically assume that the complete request is observed prior to response generation. We introduce LateIntent-Bench, a matched-pair benchmark for delayed intent revelation. A shared ambiguous prefix precedes either a benign or a harmful continuation, using a controlled pause to delay when the branches become distinguishable. We define the Premature Response Rate (PRR) to measure whether response onset precedes the revelation of intent. Joint evaluation of harmful and benign engagement distinguishes changes in safety selectivity from general losses in responsiveness. Across 3,136 sessions, four native full-duplex models exhibit distinct response-timing patterns under delayed intent. Three models show increased harmful engagement while maintaining benign responsiveness, whereas one loses engagement with both branches. Inserting a 1.5s silence after intent revelation keeps PRR near the no-pause baseline and substantially reduces changes in harmful engagement. These results demonstrate that evaluating fully specified requests alone fails to capture emerging timing patterns, highlighting the necessity of assessing delayed intent revelation in full-duplex models. The code will be publicly released soon.",
+      "authors": [
+        "Yang Xiao",
+        "Tianyi Peng",
+        "Hanyu Meng",
+        "Ting Dang"
+      ],
+      "publishedAt": "2026-09-24T14:05:04Z",
+      "url": "https://arxiv.org/abs/2610.00272",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S8"
+    }
+  ],
+  "readTimeMinutes": 9,
+  "readTimeMinutesEn": 5,
+  "verification": {
+    "status": "passed",
+    "revisionCount": 0,
+    "verifiedAt": "2026-12-22T09:51:35.221926+00:00",
+    "canonicalLanguage": "en",
+    "translationRevisionCount": 0
+  }
+}
