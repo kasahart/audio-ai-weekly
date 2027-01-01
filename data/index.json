@@ -1,6 +1,12 @@
 {
   "weeks": [
     {
+      "date": "2027-0101",
+      "file": "weekly/2027-0101.json",
+      "count": 18,
+      "generated_at": "2027-01-01T00:00:00+00:00"
+    },
+    {
       "date": "2026-1225",
       "file": "weekly/2026-1225.json",
       "count": 17,
@@ -331,7 +337,7 @@
       "generated_at": "2026-01-02T00:00:00+00:00"
     }
   ],
-  "generated_at": "2026-12-25T18:19:30.765831+00:00",
+  "generated_at": "2027-01-01T19:22:14.992078+00:00",
   "categories": [
     {
       "id": "foundation",

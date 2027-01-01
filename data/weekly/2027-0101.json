@@ -1,0 +1,924 @@
+{
+  "date": "2027-0101",
+  "generated_at": "2027-01-01T00:00:00+00:00",
+  "total": 18,
+  "categories": [
+    {
+      "id": "foundation",
+      "label": "音の基盤モデル",
+      "labelEn": "Audio Foundation Models",
+      "color": "#38bdf8",
+      "papers": [
+        {
+          "id": "2612.51085v1",
+          "date": "Dec 31",
+          "title": "Interaction Models: Foundations, Advances, and Opportunities",
+          "titleJa": "インタラクションモデル：基礎、進歩、および発展の機会",
+          "authors": [
+            "Chengbin Liang",
+            "Borui Kang",
+            "Jianan Shi",
+            "Yukun Cui",
+            "Yueran Zhong"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Real-time interaction requires models to continuously process incoming information and adapt their behavior even while speaking or executing tasks. Full-duplex interaction provides the foundation for this capability and raises a central question: When and how should new information influence what a model says and does? Research addressing this question remains fragmented across speech, multimodal, and agentic interaction. This survey brings these research directions together through the unifying lens of full-duplex interaction. The discussion begins with full-duplex speech interaction, examining how models listen while speaking and dynamically manage conversational turns. It then turns to audiovisual perception and generation, which extend the ways models interpret user intentions and express feedback. Agentic interaction goes a step further, enabling models to coordinate ongoing dialogue with task execution as user intentions and task states evolve. Across these settings, we systematically review the underlying architectures, representations, data construction strategies, and training paradigms. An analysis of existing datasets and benchmarks further assesses how well current evaluation protocols capture the temporal dynamics of real-world interaction. Finally, we identify open challenges and outline future research directions toward more natural and proactive real-time interaction and sustained human-AI collaboration.",
+          "comment": null,
+          "journalRef": null,
+          "categories": [
+            "eess.AS"
+          ],
+          "url": "https://arxiv.org/abs/2612.51085v1",
+          "category": "foundation",
+          "task": "サーベイ論文",
+          "taskEn": "Survey Paper",
+          "proposedMethod": null,
+          "datasets": [],
+          "what": "本サーベイは、リアルタイムな双方向やり取りを可能にするフルデュプレックス（全複信）インタラクションをテーマに、音声インタラクション、視覚音声認識・生成、およびエージェント的インタラクションの研究動向を包括的に体系化した論文である。",
+          "whatEn": "This survey paper systematically reviews research on full-duplex interaction for real-time engagement, bridging full-duplex speech interaction, audiovisual perception/generation, and agentic interaction.",
+          "novel": "著者らは、断片化されていた音声、マルチモーダル、エージェント型インタラクションの研究を「フルデュプレックスインタラクション」という統一視点から整理し、アーキテクチャ、データ、表現、評価プロトコルに関する課題と今後の方向性を整理した点を主張している。",
+          "novelEn": "The authors unify fragmented research across speech, multimodal, and agentic interaction through the lens of full-duplex interaction, highlighting underlying architectures, data strategies, and evaluation protocols.",
+          "method": "全複信音声インタラクション（発話中の受聴やターン管理）、視覚音声的知覚・生成、ならびに会話とタスク実行を同期させるエージェントインタラクションの各領域について、システム構造、表現学習、データ構築、訓練パラダイムを体系的に分類・比較している。",
+          "methodEn": "The paper systematically classifies and compares structural architectures, representation strategies, data construction methods, and training paradigms across full-duplex speech, audiovisual processing, and agentic interactions.",
+          "validation": "既存のデータセットやベンチマークの分析を行い、現在の評価プロトコルが実世界のインタラクションにおける時間的ダイナミクスをどこまで捉えられているかを評価・議論している。",
+          "validationEn": "The survey analyzes existing datasets and benchmarks to assess how effectively current evaluation protocols capture the temporal dynamics of real-world interactions.",
+          "discussion": "抽象的な概念評価が中心であり、具体的な新規アルゴリズムの実験的検証や単一モデルによる定量的比較はこのサーベイ自体の範囲外であることが示唆されている。",
+          "discussionEn": "As a survey paper, it does not present new algorithmic benchmarks or empirical experimental comparisons of its own.",
+          "abstractJa": "リアルタイムなインタラクションでは、モデルが発話中やタスク実行中であっても、絶え間なく流入する情報を処理し、自身の挙動を動的に適応させることが求められます。フルデュプレックス（全複信）インタラクションはこの機能の基礎を提供し、「新しい情報がいつ、どのようにモデルの発話や行動に影響を与えるべきか」という中心的な問いを提起します。この問いに取り組む研究は、音声、マルチモーダル、エージェント型インタラクションの各分野に断片化されたままでした。本サーベイは、フルデュプレックスインタラクションという統一された視点を通じて、これらの研究方向を統合します。議論はフルデュプレックス音声インタラクションから始まり、モデルが発話しながら受聴し、会話のターンを動的に管理する方法を検討します。次に、ユーザーの意図の解釈やフィードバックの表現方法を拡張する視覚音声的（audiovisual）知覚および生成へと焦点を移します。エージェント型インタラクションはさらに一歩進み、ユーザーの意図やタスク状態の変化に応じて、進行中の対話とタスク実行の調和を可能にします。これらの設定全体にわたり、本論文では基礎となるアーキテクチャ、表現、データ構築戦略、および訓練パラダイムを体系的にレビューします。さらに、既存のデータセットとベンチマークの分析を通じて、現在の評価プロトコルが実世界のインタラクションにおける時間的ダイナミクスをどの程度捉えているかを評価します。最後に、より自然でプロアクティブなリアルタイムインタラクションと持続的な人間とAIの協調に向けた、未解決の課題と将来の研究方向を明らかにします。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.50110v1",
+          "date": "Dec 31",
+          "title": "FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery",
+          "titleJa": "FD-ToolBench：リアルタイムツール呼び出しと非同期結果配信にわたるフルデュプレックス音声エージェントのベンチマーク",
+          "authors": [
+            "Yewei Zhou",
+            "Xinru Wang",
+            "Yihua Teng",
+            "Xudong Xie",
+            "Linpeng Chen"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Recent advances in speech models have enabled full-duplex voice agents to use external tools during ongoing conversations. As the dialogue continues, agents must make real-time decisions throughout the full lifecycle of tool calling and result delivery. However, existing benchmarks largely evaluate individual aspects of this process. To address this gap, we introduce the Full-Duplex Tool Bench (FD-ToolBench), a unified benchmark comprising 1,420 real-time dialogue scenarios. It covers seven core decisions across live tool calling and asynchronous result delivery. Our evaluation framework jointly assesses task correctness and interaction timing at each stage. Experiments with eleven commercial and open-source agents reveal substantial capability gaps between the two stages and distinct failure patterns across agent architectures. These findings highlight the importance of evaluating full-duplex voice agents throughout the entire interaction process. The benchmark and evaluation code are publicly available at https://github.com/RoyZYWei/FD-ToolBench.",
+          "comment": null,
+          "journalRef": null,
+          "categories": [
+            "cs.AI",
+            "cs.CL",
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.50110v1",
+          "category": "foundation",
+          "task": "音声エージェント評価",
+          "taskEn": "Voice Agent Benchmarking",
+          "proposedMethod": "FD-ToolBench",
+          "datasets": [
+            "FD-ToolBench"
+          ],
+          "what": "FD-ToolBenchは、会話中に外部ツールをリアルタイムで実行し非同期で結果を受信するフルデュプレックス（全複信）音声エージェントの意思決定能力とインタラクションのタイミングを包括評価するベンチマークである。",
+          "whatEn": "FD-ToolBench is a benchmark evaluating full-duplex voice agents across live tool calling and asynchronous result delivery, measuring both task correctness and interaction timing.",
+          "novel": "ツール呼び出しから非同期での結果返送に至るフルライフサイクル全体のリアルタイム意思決定（計7つの核心的判断）を、タスクの正確性と対話タイミングの双方から統合的に評価する仕組みを初めて提案した点。",
+          "novelEn": "The authors propose a benchmark that evaluates the entire lifecycle of live tool calling and asynchronous result delivery across seven decision points, jointly assessing task correctness and interaction timing.",
+          "method": "1,420件のリアルタイム対話シナリオを構築し、ツール呼び出しと非同期結果配信の各ステージにおいて、商用およびオープンソースの11種類の音声エージェントの応答正確性とタイミング挙動を実験評価した。",
+          "methodEn": "The benchmark uses 1,420 real-time dialogue scenarios to evaluate 11 commercial and open-source voice agents on correctness and interaction timing across live calling and asynchronous delivery phases.",
+          "validation": "11種類の音声エージェントを用いた評価を実施し、ツール呼び出しと結果配信の2段階間で性能に大きな差異があること、およびアーキテクチャごとの失敗パターンの違いを明瞭に示した。",
+          "validationEn": "Evaluations on 11 agents revealed substantial capability gaps between the tool calling and result delivery stages, as well as distinct failure patterns across different architecture types.",
+          "discussion": "アブストラクトからは特定の対話環境やツール仕様に依存する評価限界の詳細までは読み取れない。",
+          "discussionEn": "Specific limitations regarding architectural constraints or edge-case tool types are not explicitly detailed in the abstract.",
+          "abstractJa": "近年の音声モデルの進歩により、進行中の会話中に外部ツールを使用できるフルデュプレックス（全複信）音声エージェントが可能になりました。対話が継続する中、エージェントはツール呼び出しと結果配信のライフサイクル全体を通じてリアルタイムで決定を下す必要があります。しかし、既存のベンチマークの多くはこのプロセスの個別の側面しか評価していません。このギャップを解決するため、本論文ではリアルタイム対話の1,420シナリオから構成される統一ベンチマーク「Full-Duplex Tool Bench（FD-ToolBench）」を導入します。これは、リアルタイムなツール呼び出しと非同期の結果配信にわたる7つの核心的な意思決定を網羅しています。当社の評価フレームワークは、各段階でのタスクの正確性とインタラクションのタイミングを共同で評価します。商用およびオープンソースの11のエージェントを用いた実験により、2つの段階間における大幅な能力ギャップと、エージェントアーキテクチャ間での明確な失敗パターンが明らかになりました。これらの発見は、インタラクションプロセス全体を通してフルデュプレックス音声エージェントを評価することの重要性を浮き彫りにしています。ベンチマークと評価コードは https://github.com/RoyZYWei/FD-ToolBench で公開されています。",
+          "nextReads": [
+            {
+              "label": "SpeechGPT: Empowering Large Language Models with Intrinsic Cross-Modal Conversational Abilities (2023)",
+              "arxivId": "2305.11000",
+              "url": "https://arxiv.org/abs/2305.11000",
+              "verified": true,
+              "source": "arxiv_api"
+            }
+          ],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.49651v1",
+          "date": "Dec 31",
+          "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+          "titleJa": "教師モデルの能力はどれほど残存するか？XLS-Rからのアンチスプーフィング能力知識蒸留における生徒モデルの容量と転送データ",
+          "authors": [
+            "Jaskirat Sudan",
+            "Surya Subramani",
+            "Hafiz Malik"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Large self-supervised speech models learn general-purpose representations that, although never trained on spoofed audio, support strong audio deepfake detection. It remains unclear how much of this anti-spoofing capability can be distilled into substantially smaller models. We study this question through task-agnostic representational knowledge distillation from a frozen XLS-R 1B teacher into five controlled XLS-R-style students of 25M to 315M parameters, varying the amount of unique transfer speech from 50 to 978 h under a fixed teacher-supervision budget. Measured as the EER gap to the teacher under an identical frozen linear probe on five anti-spoofing benchmarks, student capacity dominates: the mean gap shrinks from 4.6 to 2.1 percentage points between 47M and 315M parameters under this budget, while twentyfold more unique speech changes it by at most 1.2 points. The residual gap is benchmark-dependent: the largest student comes within about half a point of the teacher on ASVspoof 2019 LA and matches it on In-the-Wild, but remains 3 to 6 points behind on ASVspoof 2021 DF and ASVspoof 5, the two benchmarks on which its representations of spoofed audio are least faithful to the teacher.",
+          "comment": "9 pages, 4 figures. Accepted at the SIGNAL Workshop, WACV 2027",
+          "journalRef": null,
+          "categories": [
+            "eess.AS",
+            "cs.LG",
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.49651v1",
+          "category": "foundation",
+          "task": "ディープフェイク検出",
+          "taskEn": "Audio Deepfake Detection",
+          "proposedMethod": null,
+          "datasets": [
+            "ASVspoof 2019 LA",
+            "ASVspoof 2021 DF",
+            "ASVspoof 5",
+            "In-the-Wild"
+          ],
+          "what": "大型自己教師あり音声モデルXLS-R 1Bから小型モデルへ、タスクに依存しない表現知識蒸留を行い、アンチスプーフィング（ディープフェイク検出）能力の継承度合いを評価した研究。",
+          "whatEn": "This study investigates how much anti-spoofing capability from a frozen 1B XLS-R teacher model can be transferred to smaller student models via task-agnostic representational knowledge distillation.",
+          "novel": "著者らは、アンチスプーフィング性能の縮小において生徒モデルのパラメータ容量が支配的であり、転送データの量を大幅に増やしてもその効果は限定的であることを明かした。",
+          "novelEn": "The authors claim that student capacity dominates the retention of anti-spoofing performance, whereas significantly increasing the amount of transfer speech has a much smaller impact under a fixed teacher-supervision budget.",
+          "method": "凍結された1BのXLS-Rを教師として、25Mから315Mパラメータの5つの生徒モデルに対して表現知識蒸留を実施し、転送音声データ量やモデル規模が5つの評価ベンチマーク上のEERギャップに与える影響を分析した。",
+          "methodEn": "Representational knowledge distillation was performed from a frozen 1B XLS-R teacher into five student models (25M to 315M parameters) using varying amounts of transfer speech, followed by evaluation with a frozen linear probe across five benchmarks.",
+          "validation": "315Mの生徒モデルはIn-the-Wildで教師モデルと同等、ASVspoof 2019 LAで約0.5ポイント差まで肉薄した一方で、ASVspoof 2021 DFやASVspoof 5では3〜6ポイントの性能差が残ることを確認した。",
+          "validationEn": "The largest student (315M) matched the teacher on In-the-Wild and came within half a percentage point on ASVspoof 2019 LA, but remained 3 to 6 points behind on ASVspoof 2021 DF and ASVspoof 5.",
+          "discussion": "ベンチマークによって残留ギャップに差異があり、特にスプーフィング音声に対する表現の再現度が低いデータセットでは教師モデルに追いつかない問題が示唆されている。",
+          "discussionEn": "The residual performance gap is highly benchmark-dependent, indicating that student representations remain less faithful to the teacher on certain datasets.",
+          "abstractJa": "大規模な自己教師あり音声モデルは、スプーフィングされた音声で学習されていないにもかかわらず、強力な音声ディープフェイク検出を可能にする汎用的な表現を学習します。しかし、このアンチスプーフィング能力のどれほどが大幅に小さいモデルへ蒸留可能であるかは未解明です。本研究では、凍結された1BパラメータのXLS-R教師から、25M〜315Mパラメータの5つの制御されたXLS-Rスタイル生徒モデルへのタスク非依存な表現知識蒸留を通じてこの問いを検討します。固定された教師指導バジェットのもと、ユニークな転送音声の量を50〜978時間に変化させました。5つのアンチスプーフィングベンチマークにおいて、同一の凍結線形プローブ下で教師に対するEERギャップを測定した結果、生徒モデルの容量が支配的であることがわかりました。47Mから315Mパラメータに増やすと平均ギャップは4.6ポイントから2.1ポイントへ縮小したのに対し、転送音声を20倍に増やしても変化は高々1.2ポイントでした。残留ギャップはベンチマークに依存し、最大規模の生徒モデルはASVspoof 2019 LAで教師と約0.5ポイント差に迫り、In-the-Wildでは同等の性能を示しましたが、スプーフィング音声の表現が教師に対して最も忠実度が低い2つのベンチマーク（ASVspoof 2021 DFおよびASVspoof 5）では3〜6ポイント遅れをとりました。",
+          "nextReads": [
+            {
+              "label": "XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale (2021)",
+              "arxivId": "2111.09296",
+              "url": "https://arxiv.org/abs/2111.09296",
+              "verified": true,
+              "source": "arxiv_api"
+            }
+          ],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.48807v1",
+          "date": "Dec 30",
+          "title": "Listen Deep, Speak Fast: Folding Looped Language Models for Full-Duplex Spoken Dialogue",
+          "titleJa": "深く聞き、速く話す：全双方向音声対話のためのループ型言語モデルの折りたたみ",
+          "authors": [
+            "Shuxin Zhuang",
+            "Wenpeng Zhang",
+            "Changyi Ma",
+            "Runsheng Yu"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Full-duplex spoken dialogue models enable natural, real-time interaction but still struggle with complex reasoning tasks. Looped language models offer a promising way to deepen latent reasoning through repeated computation over shared layers. However, applying them to real-time spoken dialogue introduces substantial latency. We observe that the latency cost of additional loops is asymmetric between listening and speaking. While incoming audio embeddings can be processed in parallel within each chunk, autoregressive decoding incurs the cost of every loop for each generated token. Yet simply reducing loop depth during speaking leads to a severe loss of reasoning accuracy. Motivated by this observation, we propose DuplexLoop, an asymmetric loop folding framework that preserves deep iterative reasoning during listening while accelerating autoregressive decoding. DuplexLoop introduces Fold-LoRA to compress multi-loop computation into fewer speaking passes while reusing deep audio key-value states, and fused replay to restore full-depth dialogue history across turns. Across 1.4B and 2.6B backbones, single-loop and two-loop folding accelerate per-token decoding by approximately $4\\times$ and $2\\times$, respectively, while maintaining turn-taking behavior close to that of native four-loop inference. Single-loop folding more than halves the chunk-arrival time to first audio and keeps in-domain reasoning accuracy within 4.4 percentage points of native four-loop inference, whereas two-loop folding narrows this gap to within 0.4 percentage points. Under tight latency budgets, single-loop folding even outperforms four-loop inference on Spoken GSM8K.",
+          "comment": null,
+          "journalRef": null,
+          "categories": [
+            "cs.CL",
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.48807v1",
+          "category": "foundation",
+          "task": "音声対話モデル",
+          "taskEn": "Spoken Dialogue Model",
+          "proposedMethod": "DuplexLoop",
+          "datasets": [
+            "Spoken GSM8K"
+          ],
+          "what": "リアルタイム全双方向音声対話モデルにおいて、聞き取り時と発話時の推論ループ数を非対称にすることで遅延を抑えつつ高い思考・推理能力を維持するフレームワーク「DuplexLoop」の提案。",
+          "whatEn": "This paper proposes DuplexLoop, an asymmetric loop-folding framework for full-duplex spoken dialogue that maintains deep reasoning during listening while accelerating autoregressive decoding during speaking.",
+          "novel": "著者らは、入力音声処理と自動再帰的デコードの間の遅延コストの非対称性に着目し、Fold-LoRAとfused replayによりループ演算を圧縮しながら深い推理精度を保持できる点を主張している。",
+          "novelEn": "The authors claim novelty in identifying the asymmetric latency cost between listening and speaking in looped language models, proposing Fold-LoRA and fused replay to compress generation loops without losing reasoning accuracy.",
+          "method": "複数ループの計算をより少ないパスに圧縮し深いキー・バリュー状態を再利用する「Fold-LoRA」と、ターンを跨いでフル深度の対話履歴を復元する「fused replay」からなるDuplexLoopを導入した。",
+          "methodEn": "DuplexLoop introduces Fold-LoRA to compress multi-loop computations into fewer speaking passes while reusing key-value states, and uses fused replay to restore full-depth dialogue history across turns.",
+          "validation": "1.4Bおよび2.6Bバックボーンにおいて、単一ループおよび2ループの折りたたみが生成速度をそれぞれ約4倍および2倍に加速し、Spoken GSM8Kなどのベンチマークで高い推理精度を維持することを示した。",
+          "validationEn": "Evaluated on 1.4B and 2.6B backbones, single-loop and two-loop folding accelerated decoding by ~4x and ~2x respectively, maintaining reasoning accuracy within small margins of native four-loop inference.",
+          "discussion": "折りたたみ度合いによってネイティブな4ループ推論に対する推論精度の僅かな低下（単一ループで最大4.4%ポイント）が発生するトレードオフが存在する。",
+          "discussionEn": "Single-loop folding introduces a small accuracy trade-off (within 4.4 percentage points of native four-loop inference).",
+          "abstractJa": "全双方向音声対話モデルは自然なリアルタイム対話を可能にしますが、複雑な推論タスクには依然として課題を抱えています。ループ型言語モデルは、共有レイヤー上での反復計算を通じて潜在的な推論能力を深める有望な方法です。しかし、これをリアルタイムの音声対話に適用すると大幅な遅延が発生します。本研究では、追加ループの遅延コストが聞き取り時と発話時で非対称であることに注目しました。入力音声埋め込みは各チャンク内で並列処理できる一方、自己回帰デコードでは生成されるトークンごとに全ループのコストが発生します。しかし発話時にループ深度を単純に減らすと、推論精度が著しく低下します。この観察に基づき、発話時の自動再帰デコードを加速しながら聞き取り時の深い反復推論を維持する非対称ループ折りたたみフレームワーク「DuplexLoop」を提案します。DuplexLoopは、深い音声キー・バリュー状態を再利用しつつ複数ループの計算をより少ない発話パスに圧縮するFold-LoRAと、ターンを跨いでフル深度の対話履歴を復元するfused replayを導入します。1.4Bおよび2.6Bバックボーンにおいて、単一ループおよび2ループの折りたたみは、ネイティブな4ループ推論に近いターン交代挙動を維持しながら、トークンあたりのデコードをそれぞれ約4倍および2倍加速しました。単一ループ折りたたみは、最初の音声までのチャンク到着時間を半分以下にし、ドメイン内推論精度をネイティブな4ループ推論の4.4%ポイント以内に抑えました。また厳しい遅延制約下では、単一ループ折りたたみがSpoken GSM8Kにおいて4ループ推論の性能を上回ることさえ示されました。",
+          "nextReads": [
+            {
+              "label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)",
+              "arxivId": "2106.09685",
+              "url": "https://arxiv.org/abs/2106.09685",
+              "verified": true,
+              "source": "arxiv_api"
+            }
+          ],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": 0,
+          "projectPage": null
+        },
+        {
+          "id": "2612.47343v1",
+          "date": "Dec 29",
+          "title": "Updated Facts Answer the Wrong Questions: Knowledge Editing Across Text and Speech",
+          "titleJa": "更新された事実が誤った質問に答える：テキストと音声にまたがる知識編集",
+          "authors": [
+            "Xiutian Zhao",
+            "Zihan Zhang",
+            "Luqi Sun",
+            "Shreeram Suresh Chandra",
+            "Siqing Qin"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Speech language models process factual queries across both typed and spoken inputs, yet how weight-based knowledge updates transfer and interfere across modalities remains insufficiently understood. Rather than treating cross-modal updating as a monolithic accuracy or locality problem, we decompose post-update behavior along two axes: whether updated answers become available and are correctly assigned to the target subject, and whether updates leak across related queries or disrupt prior knowledge and abstention. Across up to eight open models fine-tuned on real-world and counterfactual updates, unimodal updates fail to transfer reliably in either direction. For facts new to the model, updated answers often surface at the relation level, while subject-specific assignment breaks down alongside same-relation leakage and forgetting, which unrelated-question tests largely miss. Finally, we show that these failure modes respond to distinct supervisory signals, enabling targeted updates that narrow the speech--text gap while better preserving prior behavior. Together, these findings move cross-modal knowledge updating beyond aggregate accuracy, toward explicit control of transfer, interference, and retention.",
+          "comment": "23 pages, 8 figures",
+          "journalRef": null,
+          "categories": [
+            "cs.CL",
+            "eess.AS"
+          ],
+          "url": "https://arxiv.org/abs/2612.47343v1",
+          "category": "foundation",
+          "task": "知識編集",
+          "taskEn": "Knowledge Editing",
+          "proposedMethod": null,
+          "datasets": [],
+          "what": "テキストと音声の異なるモダリティ間において、重み付けに基づく知識更新がどのように転移および干渉するかを分解・分析した研究。",
+          "whatEn": "A study evaluating how weight-based knowledge updates transfer and interfere across text and speech modalities.",
+          "novel": "著者らは、単一モダリティによる知識更新が双方向に安定して転移しないことを示し、更新後の挙動を転移可能性と干渉・忘却の2軸に分解して評価する枠組みを提案した点を主張している。",
+          "novelEn": "The authors claim novelty in demonstrating that unimodal knowledge updates fail to transfer reliably across modalities and proposing a framework to decompose post-update behavior into availability/assignment and cross-query leakage/forgetting.",
+          "method": "実世界および反実仮想の知識更新データを用いて微調整された最大8つのオープンモデルを対象に、応答の利用可能性・対象への正確な割当、および関連質問への漏洩や既存知識の欠損・棄権の破壊状況を測定・調査した。",
+          "methodEn": "Evaluated up to eight open models fine-tuned on real-world and counterfactual updates across text and speech inputs to measure response assignment, cross-query leakage, and disruption of prior knowledge.",
+          "validation": "単一モダリティでの更新が他モダリティへ信頼性高く転移しないことを実証し、更新された知識が関係レベルにとどまり対象固有の割り当てが破綻するケースや非関連質問テストでは見逃される忘却現象を明らかにした。",
+          "validationEn": "Empirically showed that unimodal updates fail to transfer reliably across speech and text, revealing relation-level leakage and subject-specific assignment failure that standard unrelated-question evaluations miss.",
+          "discussion": "既存の統合的な精度指標では失敗モードを見逃す可能性があり、転移・干渉・保持を明示的に制御するためのさらなる教師信号や制御手法が必要とされる点が挙げられている。",
+          "discussionEn": "Standard aggregate metrics miss key failure modes, highlighting the need for targeted supervisory signals to explicitly control transfer, interference, and retention across modalities.",
+          "abstractJa": "音声言語モデルは入力された文字および音声の両方にわたって事実に基づく質問を処理しますが、重み付けに基づく知識更新がモダリティ間でどのように転移・干渉するかは十分に理解されていません。本研究では、モダリティ間の更新を単一の精度や局所性の問題として扱うのではなく、更新後の挙動を2つの軸に分解します：更新された回答が利用可能になりターゲットの対象に正確に割り当てられるか、そして更新が関連する質問へ漏洩したり以前の知識や棄権行動を破綻させたりしないか、です。実世界および反実仮想の更新データで微調整された最大8つのオープンモデルにおいて、単一モダリティの更新はどちらの方向にも信頼性高く転移しないことが分かりました。モデルにとって新しい事実の場合、更新された回答は関係レベルで表面化することが多く、無関係な質問テストでは大部分が見過ごされる同じ関係の漏洩や忘却に伴って対象固有の割り当てが破綻します。最後に、これらの失敗モードが固有の指示信号に反応することを示し、音声とテキストのギャップを縮めながら以前の挙動をより良く保持するターゲット絞り込み更新を可能にしました。本結果を合わせることで、モダリティ間の知識更新を総合的な精度測定を超え、転移・干渉・保持の明示的な制御へと前進させます。",
+          "nextReads": [
+            {
+              "label": "Locating and Editing Factual Associations in GPT (2022)",
+              "arxivId": "2202.05262",
+              "url": "https://arxiv.org/abs/2202.05262",
+              "verified": true,
+              "source": "arxiv_api"
+            }
+          ],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.46332v1",
+          "date": "Dec 29",
+          "title": "NAJD: A Parameter-Efficient End-to-End Speech-to-Speech Assistant for Gulf Arabic with a Focus on Najdi",
+          "titleJa": "NAJD：ナジュド方言に焦点を当てた湾岸アラビア語のためのパラメータ効率的なエンドツーエンド音声対音声アシスタント",
+          "authors": [
+            "Jumana Alsubhi",
+            "Ahmed Alhusayni",
+            "Abdulrahman Gharawi",
+            "Israa Hamdine",
+            "Ibrahim Aldailami"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "End-to-end spoken language models have demonstrated significant advances in speech understanding and generation. However, Gulf Arabic dialects remain underrepresented in existing research. We introduce NAJD (Najdi Audio for Joint Dialogue), a parameter-efficient end-to-end speech-to-speech assistant for Gulf Arabic, with a particular focus on Najdi, the dialect of central Saudi Arabia. It extends a released two-billion- parameter audio language model to listen to a question, answer it in Najdi text and speak the answer, while its language model stays frozen. Listening and answering train only 24.1M parameters, about 1.4% of the size of the language model. The voice is trained separately and switched on only after the answer is written, so it leaves the text unchanged. A frozen Arabic self-supervised encoder with a small adapter, together with a low-rank adapter on the frozen language model and more training speech, lowers the character error rate (CER) on held-out Najdi speech from 64.0% to 7.7%, the second-lowest of the six systems tested. After training on synthetic conversations, the share of replies that only repeat the question falls from 85% to at most 2%. The talker reads held-out texts with a CER of 3.5% by our listening model and 4.1% by Whisper large-v3. We also show why standard preference optimisation fails on a small talker, and present a guarded version whose CER is about 5 points lower than that of the standard version. On 500 spoken Najdi questions, the system answers 26.6% correctly, against 1.2% for the released model, and two native speakers rate the clarity of 30 spoken answers 3.7 out of 5.",
+          "comment": null,
+          "journalRef": null,
+          "categories": [
+            "cs.CL",
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.46332v1",
+          "category": "foundation",
+          "task": "音声対音声翻訳・応答",
+          "taskEn": "Speech-to-Speech Assistant",
+          "proposedMethod": "NAJD",
+          "datasets": [],
+          "what": "湾岸アラビア語（特にサウジアラビア中央部のナジュド方言）に特化した、パラメータ効率の高いエンドツーエンド音声対音声（Speech-to-Speech）対話アシスタント「NAJD」の提案。",
+          "whatEn": "A parameter-efficient end-to-end speech-to-speech assistant designed for Gulf Arabic with a focus on the Najdi dialect.",
+          "novel": "言語モデルを凍結したまま、学習パラメータ量を約1.4%（24.1M）に抑えつつナジュド方言音声の認識・応答・発話を高品質に実現するアプローチを主張している。",
+          "novelEn": "The authors claim novelty in developing a parameter-efficient system (training only ~1.4% of parameters while freezing the LM) that drastically improves speech recognition and response accuracy for the Najdi dialect.",
+          "method": "20億パラメータの音声言語モデルに対し、アラビア語自己教師ありエンコーダのアダプタおよび言語モデルへのLoRA（低ランク適応）を適用して聞き取りとテキスト応答を学習し、発話（Talker）モジュールは応答テキスト生成後に個別動作するよう設計した。",
+          "methodEn": "Extended a 2B audio-language model by keeping the LM frozen and training a small adapter on a frozen Arabic SSL encoder alongside LoRA (24.1M parameters total), followed by a separately trained voice synthesis module.",
+          "validation": "未知のナジュド方言音声に対する文字エラー率（CER）を64.0%から7.7%へと低減させ、500件の発話質問に対する正答率を1.2%から26.6%に向上させた。また読み上げCERは3.5%を記録した。",
+          "validationEn": "Evaluated on held-out Najdi speech, reducing CER from 64.0% to 7.7%, increasing speech question accuracy from 1.2% to 26.6% on 500 questions, and achieving a reading CER of 3.5%.",
+          "discussion": "小規模な発話モジュールに対する標準的な選好最適化（PO）の失敗要因を分析し、保護機能を備えたバージョンの有効性を示すとともに、方言音声対話における選好学習の制御法に関する課題を挙げている。",
+          "discussionEn": "Addressed failures of standard preference optimization on small talker models by presenting a guarded version, highlighting challenges in optimizing low-parameter voice synthesis components.",
+          "abstractJa": "エンドツーエンドの会話言語モデルは音声の理解と生成において顕著な進歩を示していますが、湾岸アラビア語の方言は既存の研究において十分に扱われていません。本論文では、サウジアラビア中央部の方言であるナジュド方言に特に焦点を当てた、湾岸アラビア語向けパラメータ効率的エンドツーエンド音声対音声アシスタント「NAJD（Najdi Audio for Joint Dialogue）」を提案します。本モデルは、公開されている20億パラメータの音声言語モデルを拡張し、質問を聞き、ナジュド方言テキストで回答し、その回答を発話する能力を持ちつつ、言語モデル自体は凍結されたまま維持されます。聞き取りと回答の学習対象はわずか24.1Mパラメータであり、これは言語モデルのサイズの約1.4%に相当します。音声合成（発話）は別に訓練され、回答が書き出された後にのみ起動するため、テキストを変更しません。凍結されたアラビア語自己教師ありエンコーダと小型アダプタ、凍結言語モデルへの低ランクアダプタ（LoRA）、およびより多くの学習用音声を組み合わせることで、保持されたナジュド方言音声に対する文字エラー率（CER）を64.0%からテストされた6システム中2位となる7.7%まで低下させました。合成会話での学習後、質問をそのまま反復するだけの返答割合は85%から最大2%に減少しました。発話モジュールは、提案システムの聞き取りモデル評価で3.5%、Whisper large-v3評価で4.1%のCERで保持テキストを読み上げます。また、小規模な発話モジュールで標準的な選好最適化が失敗する理由を示し、標準版よりもCERが約5ポイント低い保護版を提示します。500件の発話されたナジュド方言の質問において、公開モデルの1.2%に対して本システムは26.6%に正しく答え、2人のネイティブスピーカーが30件の発話回答の明瞭度を5段階中3.7と評価しました。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.46221v1",
+          "date": "Dec 29",
+          "title": "RAPTORS: Overlap-aware Speech-augmented Language Modeling for Speaker Diarization and Recognition via Overlap Event Vector",
+          "titleJa": "RAPTORS：重複イベントベクトルを用いた話者分離と認識のための重複を考慮した音声拡張言語モデリング",
+          "authors": [
+            "Jhih-Rong Guo",
+            "Bi-Cheng Yan",
+            "Tien-Hong Lo",
+            "Jeih-weih Hung",
+            "Berlin Chen"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Speaker diarization and recognition (SDR) aims to jointly determine 'who spoke when and what was said,' figuring prominently in conversational speech. Recent advances in large language models (LLMs) have catalyzed the development of unified speech-language models (SLMs), recasting SDR into next-word prediction. Despite impressive progress, the performance of SLM-based SDR models remains capped in overlapping regions, resulting in degraded transcription quality and diarization accuracy. To this end, we propose RAPTORS (Robust Acoustic Prompting for Temporal Overlap-aware Recognition with SLMs), a novel SLM-based SDR system augmenting the backbone LLM with overlap acoustic cues. To seamlessly integrate with any off-the-shelf overlapping speech detector, we introduce an overlap event vector for adapting speech representations in overlapped regions. Furthermore, a perturbation training strategy is devised to bolster model robustness against potential detection errors. Experiments on AMI-SDM and AliMeeting across performance levels of overlapping speech detectors demonstrate the superiority of RAPTORS over several cutting-edge baselines.",
+          "comment": "Submitted to ICASSP 2027",
+          "journalRef": null,
+          "categories": [
+            "eess.AS"
+          ],
+          "url": "https://arxiv.org/abs/2612.46221v1",
+          "category": "foundation",
+          "task": "話者分離と認識",
+          "taskEn": "Speaker Diarization and Recognition",
+          "proposedMethod": "RAPTORS",
+          "datasets": [
+            "AMI-SDM",
+            "AliMeeting"
+          ],
+          "what": "音声と言語の統合モデル（SLM）を用いて「誰がいつ何を発言したか」を判定する話者分離・認識（SDR）において、重複音声の音響的手がかりを統合するRAPTORSを提案している。",
+          "whatEn": "The paper proposes RAPTORS, a speech-augmented language modeling framework for speaker diarization and recognition (SDR) that integrates overlap acoustic cues into the backbone LLM.",
+          "novel": "既存の重複音声検出器と連携可能な重複イベントベクトルの導入と、検出誤差に対する耐性を高める摂動訓練戦略を提案した点。",
+          "novelEn": "The authors claim novelty in introducing an overlap event vector to adapt speech representations in overlapped regions and a perturbation training strategy to robustify the model against detection errors.",
+          "method": "重複イベントベクトルを用いて重複領域の音声表現を適合させ、オフザシェルフの重複検出器からの検出誤差に耐えられるよう摂動訓練戦略を導入してバックボーンLLMを拡張する。",
+          "methodEn": "The method adapts speech representations in overlapping regions using an overlap event vector and employs a perturbation training strategy to enhance robustness against potential detection errors from off-the-shelf detectors.",
+          "validation": "AMI-SDMおよびAliMeetingデータセットにおいて、異なる性能水準の重複音声検出器を用いて実験を行い、既存の先端ベースラインに対する優位性を確認した。",
+          "validationEn": "Validation was performed on AMI-SDM and AliMeeting datasets across various detector performance levels, demonstrating superiority over several cutting-edge baselines.",
+          "discussion": "要約からは具体的な制限事項は記載されておらず、検出器の誤差に対する頑健性を向上させたこと以外のアブレーションや追加の限界についての詳細は不明である。",
+          "discussionEn": "The abstract does not explicitly state specific limitations or failure cases beyond addressing potential detection errors.",
+          "abstractJa": "話者分離および認識（SDR）は、「誰がいつ何を話したか」を共同で決定することを目的とし、会話音声において重要視されている。近年の大規模言語モデル（LLM）の進展は、SDRを次単語予測として再構成する統一された音声言語モデル（SLM）の開発を促進してきた。著しい進展にもかかわらず、SLMベースのSDRモデルの性能は発話重複領域において制限され、文字起こしの品質および分離精度の低下を招いている。この問題に対処するため、我々は既存の言語モデルバックボーンに重複音響の手がかりを付加した新しいSLMベースのSDRシステムであるRAPTORS（Robust Acoustic Prompting for Temporal Overlap-aware Recognition with SLMs）を提案する。任意のオフザシェルフ重複音声検出器と円滑に統合するため、重複領域における音声表現を適合させる重複イベントベクトルを導入する。さらに、検出誤差に対するモデルの頑健性を強化するための摂動訓練戦略を考案する。AMI-SDMおよびAliMeetingを用いた重複音声検出器の様々な性能レベルにおける実験により、最先端の複数のベースラインに対するRAPTORSの優位性が実証された。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.45296v1",
+          "date": "Dec 28",
+          "title": "OMNIVIA Technical Report",
+          "titleJa": "OMNIVIA テクニカルレポート",
+          "authors": [
+            "Maxim Smolyakov",
+            "Maxim Metalnikov",
+            "Artemiy Tarazanov",
+            "Ilya Borovik",
+            "Ruslan Kalimullin"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining an external language model, Thinker, with a 3B-parameter full-duplex speech model, Talker. While Thinker prepares a response, analyzes a video stream, or invokes external tools, Talker continues interacting with the user. Talker can simultaneously listen and speak, sustain the conversation with short backchannels, and react to interruptions with an 80 ms control step. This tandem architecture makes it possible to expand the assistant's intellectual capabilities without retraining the speech model. The system also supports voice cloning from an audio sample. To train Talker, we developed two large-scale data preparation pipelines: one for annotating natural dialogues and another for generating synthetic full-duplex dialogues with modeled backchannels and interruptions. To optimize dialogue dynamics, we developed a reinforcement learning method based on GRPO with frame-level reward assignment, which improves active listening accuracy and reduces interruption reaction time. INT8 quantization and streaming inference optimizations allow running Talker in real time on a single consumer RTX 3080 GPU with 10 GB of VRAM. On a Russian adaptation of Full-Duplex-Bench-v2, the system achieved an average score of 4.48 out of 5 per turn.",
+          "comment": "Russian Omnimodal Full-Duplex: Technical Report. GitHub: https://github.com/ai-forever/russian-omni-duplex",
+          "journalRef": null,
+          "categories": [
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.45296v1",
+          "category": "foundation",
+          "task": "フルデュプレックス対話システム",
+          "taskEn": "Full-Duplex Dialogue System",
+          "proposedMethod": "OMNIVIA",
+          "datasets": [
+            "Full-Duplex-Bench-v2 (Russian adaptation)"
+          ],
+          "what": "リアルタイムで完全全二重（フルデュプレックス）な対話を実現する、ロシア語対応のオープンソース・オムニモーダルシステムOMNIVIAを提案している。",
+          "whatEn": "The paper introduces OMNIVIA, an open-source Russian omni-modal system for real-time full-duplex dialogue utilizing a tandem model architecture.",
+          "novel": "思考・外部ツール連携を担当する外部言語モデル（Thinker）と同時双方向対話を行う音声モデル（Talker）を組み合わせたタンデムアーキテクチャと、GRPOに基づく強化学習手法の導入。",
+          "novelEn": "The authors claim novelty in developing a tandem architecture pairing an external language model (Thinker) with a 3B full-duplex speech model (Talker), optimized via GRPO with frame-level rewards.",
+          "method": "Thinkerが思考やツール呼び出しを行う間にTalkerが80msの制御ステップで聞き取り・発話を並行処理する。大量の合成・自然対話パイプラインで訓練され、GRPOに基づく強化学習とINT8量子化・ストリーミング最適化を適用している。",
+          "methodEn": "The approach combines a Thinker model with a 3B Talker model executing 80 ms control steps for simultaneous listening and speaking, trained with natural/synthetic dialogue pipelines and GRPO reinforcement learning with INT8 quantization.",
+          "validation": "ロシア語適応版のFull-Duplex-Bench-v2において1ターンあたり平均4.48/5点を達成し、単一の家庭用GPU（RTX 3080 10GB）上でリアルタイム動作することを確認した。",
+          "validationEn": "Validation on a Russian adaptation of Full-Duplex-Bench-v2 achieved an average score of 4.48 out of 5 per turn, operating in real time on a single RTX 3080 GPU.",
+          "discussion": "他言語への適用可能性や非常に複雑なドメイン知識を必要とする複雑な割り込み対話における詳細な限界についてはアブストラクトに明記されていない。",
+          "discussionEn": "The abstract does not detailedly discuss performance degradation under extremely complex domain interactions or cross-lingual generalization limits.",
+          "abstractJa": "我々は、リアルタイムのフルデュプレックス対話のための初のオープンソースロシア語オムニモーダルシステムであるOMNIVIAを発表する。本システムは、外部言語モデル「Thinker」と3Bパラメータのフルデュプレックス音声モデル「Talker」を組み合わせたタンデムアーキテクチャ上に構築されている。Thinkerが応答の準備、ビデオストリームの分析、または外部ツールの呼び出しを行う間、Talkerはユーザーとの対話を継続する。Talkerは同時に聞き取りと発話を行い、短い相槌で会話を維持し、80 msの制御ステップで割り込み反応することができる。このタンデムアーキテクチャにより、音声モデルを再訓練することなくアシスタントの知的能力を拡張することが可能になる。システムは音声サンプルからの声のクローンもサポートしている。Talkerの訓練のために、自然な対話の注釈付け用と、モデル化された相槌や割り込みを含む合成フルデュプレックス対話生成用の2つの大規模データ準備パイプラインを開発した。対話のダイナミクスを最適化するため、フレームレベルの報酬付与を伴うGRPOに基づく強化学習手法を開発し、アクティブリスニングの精度を向上させ割り込み反応時間を短縮した。INT8量子化とストリーミング推論の最適化により、10 GBのVRAMを持つ単一のコンシューマ向けRTX 3080 GPU上でTalkerをリアルタイムで実行できる。Full-Duplex-Bench-v2のロシア語翻案において、システムは1ターンあたり平均4.48 / 5のスコアを達成した。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": "https://github.com/ai-forever/russian-omni-duplex",
+          "upvotes": 8,
+          "projectPage": "https://mlrnd.ru/?technology=omnivia"
+        },
+        {
+          "id": "2612.44721v4",
+          "date": "Dec 28",
+          "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+          "titleJa": "LLaDA3.0-Live: リアルタイムフルデュプレックスにおける聴覚、発話、および委任処理",
+          "authors": [
+            "Haoxing Chen",
+            "Kun Chen",
+            "Xueyi Chen",
+            "Zhiyu Cui",
+            "Jinjie Gu"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce latency, Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10~ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics. LLaDA3.0-Live scores 94.3 on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark (600~ms interruption and 990~ms resumption latencies) and 53 on Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech synthesis quality.",
+          "comment": null,
+          "journalRef": null,
+          "categories": [
+            "cs.SD",
+            "cs.AI"
+          ],
+          "url": "https://arxiv.org/abs/2612.44721v4",
+          "category": "foundation",
+          "task": "リアルタイム音声対話",
+          "taskEn": "Real-time Speech Dialogue",
+          "proposedMethod": "LLaDA3.0-Live",
+          "datasets": [
+            "Artificial Analysis Intelligence Index Conversational Dynamics benchmark",
+            "Full-Duplex-Bench v3"
+          ],
+          "what": "ストリーミング音声エンコーダ、7.9BのMoE言語バックボーン（Thinker）、ストリーミング音声デコーダ（Talker）を統合したオープンソースのフルデュプレックス音声対話モデルであるLLaDA3.0-Liveを提案している。",
+          "whatEn": "The paper introduces LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B MoE language backbone (Thinker), and a streaming audio decoder (Talker).",
+          "novel": "統一された因果的タイムライン上で知覚・生成・委任を整列させるとともに、自己推測デコーディングによる低遅延化や、バックグラウンド処理の分離による高度な委任を実現した点を主張している。",
+          "novelEn": "The authors claim novelty in aligning perception, generation, and delegation along a unified causal timeline, while decoupling background execution for delegation and reducing latency via self-speculative decoding.",
+          "method": "Thinkerにおいて自己回帰とブロック拡散の目標を共有バックボーンで共同最適化し、Talkerによって約10msのファーストフレームレイテンシと緻密な抑揚・感情等の制御を実現している。",
+          "methodEn": "Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10 ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics.",
+          "validation": "Artificial Analysis Intelligence Index Conversational DynamicsベンチマークやFull-Duplex-Bench v3等で評価を行い、低遅延かつGPT-Realtime-2を凌ぐ品質であることを示している。",
+          "validationEn": "Validation was performed on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark and Full-Duplex-Bench v3, demonstrating low latency and superior streaming speech synthesis quality compared to GPT-Realtime-2.",
+          "discussion": "アブストラクトには具体的な限界や失敗事例についての明示的な記載はない。",
+          "discussionEn": "The abstract does not provide explicit information regarding specific limitations or failure cases.",
+          "abstractJa": "我々は、ストリーミング音声エンコーダ、7.9Bの混合エキスパート（MoE）言語バックボーン Thinker（1.3Bアクティブ）、および表現豊かなストリーミング音声デコーダ（Talker）を統合したオープンソースのフルデュプレックス音声間モデルであるLLaDA3.0-Liveを紹介する。リアルタイム相互作用のために設計されており、ポーズ、バックチャネル、割り込みを処理するために、知覚、生成、および委任を統一された因果的タイムライン上に整列させる。検索やコンピュータ利用エージェントなどの高度な委任のために、対話とバックグラウンドでの実行および情報統合を分離する。遅延を削減するため、Thinkerは自己推測デコーディングのために共有バックボーン内で自己回帰目標とブロック拡散目標を共同最適化し、Talkerは韻律、感情、方言、パラ言語の精緻な制御を行いながら約10msのファーストフレームレイテンシを実現する。LLaDA3.0-Liveは、Artificial Analysis Intelligence Index Conversational Dynamicsベンチマークで94.3（割り込み遅延600ms、再開遅延990ms）、Full-Duplex-Bench v3で53を記録し、ストリーミング音声合成品質においてGPT-Realtime-2を上回っている。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": "https://github.com/inclusionAI/LLaDA3.0-Live",
+          "upvotes": 83,
+          "projectPage": "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/"
+        },
+        {
+          "id": "2612.43705v1",
+          "date": "Dec 27",
+          "title": "CoReSep: Input Composition for Unifying Speech Separation and Target Speaker Extraction with a Pretrained Speech Foundation Model",
+          "titleJa": "CoReSep: 事前学習済み音声基盤モデルを用いた音声分離とターゲット話者抽出の統一に向けた入力構成法",
+          "authors": [
+            "Jun Gao",
+            "Xiaobin Rong",
+            "Dahan Wang",
+            "Yushi Wang",
+            "Wentao Hua"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Speech separation (SS) and target speaker extraction (TSE) share the goal of disentangling overlapping speakers, motivating unified modeling. However, existing unified systems either extend acoustically driven separation backbones with speaker-selection mechanisms, tying source attribution to acoustic evidence, or use single-stream language-model generation that requires repeated inference for multi-speaker SS without explicit cross-stream coordination. We introduce CoReSep, a unified SS and TSE system built on two ideas. First, a pretrained speech foundation model (SFM) performs separation, using its contextual prior to constrain source attribution beyond acoustic evidence. Second, an input composition mechanism enables joint multi-stream modeling by specifying each task through the input: replicating the mixture representation creates multiple jointly decoded streams for SS, while prefixing an enrollment representation anchors a single output stream to the target speaker for TSE. Thus, a standard single-stream SFM serves as a unified separator without architectural modification. A conditional flow-matching module restores acoustic detail conditioned on the separated representation and mixture Mel spectrogram, followed by a vocoder for waveform reconstruction. Experiments show that CoReSep outperforms task-specific and unified systems in linguistic integrity on SS and TSE while maintaining competitive perceptual quality. On Libri2Mix, it achieves differential word error rates (dWERs) of 0.85%/3.65% for SS and 1.22%/3.93% for TSE on the Mix-Clean/Mix-Both subsets, respectively. It also outperforms a strong discriminative SS baseline on three- and four-speaker mixtures and on all metrics on EchoSet, which has reverberation and random overlap ratios closer to real-world conditions. Code and audio samples: https://github.com/Toujours777/CoReSep",
+          "comment": "Accepted to ICLR 2027",
+          "journalRef": null,
+          "categories": [
+            "eess.AS"
+          ],
+          "url": "https://arxiv.org/abs/2612.43705v1",
+          "category": "foundation",
+          "task": "音源分離",
+          "taskEn": "Audio Source Separation",
+          "proposedMethod": "CoReSep",
+          "datasets": [
+            "Libri2Mix",
+            "EchoSet"
+          ],
+          "what": "事前学習済み音声基盤モデル（SFM）を用いて、アーキテクチャの変更なしに音声分離（SS）とターゲット話者抽出（TSE）を統一的に行う手法CoReSepを提案している。",
+          "whatEn": "The paper proposes CoReSep, a method that unifies speech separation (SS) and target speaker extraction (TSE) using a pretrained speech foundation model without structural architectural modifications.",
+          "novel": "混合表現の複製によるマルチストリーム化と登録表現の付与を使い分ける「入力構成メカニズム」により、単一のSFMでSSとTSEの双方に対応可能にした点を作者が主張している。",
+          "novelEn": "The authors claim novelty in an input composition mechanism that specifies each task through the input—replicating mixture representations for SS and prefixing enrollment representations for TSE—enabling a single SFM to handle both tasks.",
+          "method": "SFMが出力した分離表現と混合メルスペクトログラムを条件として条件付きフローマッチングモジュールが音響詳細を復元し、ボコーダを通じて波形を再構成する。",
+          "methodEn": "A conditional flow-matching module restores acoustic details conditioned on the separated representation and mixture Mel spectrogram, followed by a vocoder for waveform reconstruction.",
+          "validation": "Libri2MixおよびEchoSetデータセットで評価し、タスク専用系や従来の統一モデルと比較して言語的整合性（dWER等）や知覚品質において優れていることを示している。",
+          "validationEn": "Evaluated on Libri2Mix and EchoSet datasets, demonstrating superior performance in linguistic integrity (e.g., dWER) and perceptual quality compared to task-specific and unified baselines.",
+          "discussion": "アブストラクトからは具体的な制限事項や計算コストに関する詳細な課題は示されていない。",
+          "discussionEn": "The abstract does not explicitly state limitations or detailed computational challenges.",
+          "abstractJa": "音声分離（SS）とターゲット話者抽出（TSE）は重なり合う話者を解きほぐすという目的を共有しており、統一的なモデル化が望まれる。しかし、既存の統一システムは、音響駆動の分離バックボーンに話者選択機構を拡張して話者属性を音響的根拠に依存させるか、明確なストリーム間調整なしに複数話者SSで繰り返し推論を必要とする単一ストリーム言語モデル生成を使用するかのいずれかであった。我々は、2つのアイデアに基づき構築された統一SSおよびTSEシステムであるCoReSepを導入する。第一に、事前学習済み音声基盤モデル（SFM）が分離を行い、そのコンテキスト事前分布を利用して音響的根拠を超えたソース属性指定を制約する。第二に、入力構成メカニズムにより、入力を通じて各タスクを指定することで共同マルチストリームモデル化を可能にする。混合表現を複製することでSS用に共同デコードされる複数のストリームが作成され、登録表現を前置することでTSE用に単一の出力ストリームがターゲット話者に固定される。したがって、標準的な単一ストリームSFMがアーキテクチャの変更なしに統一分離器として機能する。条件付きフローマッチングモジュールは、分離された表現と混合メルスペクトログラムを条件として音響的詳細を復元し、続いて波形再構成のためのボコーダが続く。実験結果から、CoReSepはSSおよびTSEにおける言語的整合性においてタスク専用および統一システムを上回り、競争力のある知覚品質を維持することが示された。Libri2Mixでは、Mix-Clean/Mix-BothサブセットにおいてSSで0.85%/3.65%、TSEで1.22%/3.93%の差分単語エラー率（dWER）を達成した。また、3人および4人の話者混合データ、および現実世界の条件により近い残響とランダムな重複率を持つEchoSetにおけるすべての指標で、強力な識別的SSベースラインを上回っている。",
+          "nextReads": [
+            {
+              "label": "TF-GridNet: Making Time-Frequency Domain Models Great Again for Monaural Speaker Separation (2022)",
+              "arxivId": "2209.03952",
+              "url": "https://arxiv.org/abs/2209.03952",
+              "verified": true,
+              "source": "arxiv_api"
+            },
+            {
+              "label": "Flow Matching for Generative Modeling (2022)",
+              "arxivId": "2210.02747",
+              "url": "https://arxiv.org/abs/2210.02747",
+              "verified": true,
+              "source": "arxiv_api"
+            }
+          ],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.43503v1",
+          "date": "Dec 27",
+          "title": "Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations",
+          "titleJa": "Audio-LLMの音声感情説明における韻律的忠実度の検証",
+          "authors": [
+            "Hyunjung Byun",
+            "Gun Il Kim",
+            "Beakcheol Jang"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Audio Large Language Models (Audio-LLMs) increasingly explain their speech-emotion predictions by citing vocal delivery such as tone or pitch. A fluent prosodic rationale, however, does not guarantee that prosody drove the prediction. We find that, in the models we audit, hearing emotional delivery, responding when its pitch and energy are flattened, and reporting it are different things. Our matched audit compares text-only input, original audio, prosody-preserving resynthesis, and pitch- and energy-flattened resynthesis, with controls for resynthesis artifacts and label order. First, apparent reliance depends on these controls. Without them, all five main-audit models measured on CREMA-D appear to rely on pitch and energy. With them, only Kimi-Audio shows a reliable effect on both IEMOCAP and CREMA-D. Second, recognizing emotion in the voice does not imply responding to its pitch and energy. The Qwen models reach 0.78-0.92 same-text accuracy on RAVDESS yet barely respond to flattening. Third, explanations and measured sensitivity diverge in both directions. On 32-47% of utterances, the Qwen models cite vocal delivery where flattening barely changes their answer, while Kimi-Audio responds to flattening yet cites the voice in 3% of its explanations. Qwen2-Audio even cites intonation for audio whose pitch is flat. Across models, including three newer ones, citing the voice does not track the effect of flattening. These findings concern sensitivity to a pitch-and-energy intervention, not every prosodic cue. Explanations are claims to verify against matched interventions, not a record of the cues a model used.",
+          "comment": "Accepted at AAAI-27. 9 pages + 9-page supplementary, 2 figures. Code: https://github.com/hjbyun25/prosodic-faithfulness-audit",
+          "journalRef": null,
+          "categories": [
+            "cs.CL",
+            "cs.SD",
+            "eess.AS"
+          ],
+          "url": "https://arxiv.org/abs/2612.43503v1",
+          "category": "foundation",
+          "task": "音声感情認識・説明の信頼性検証",
+          "taskEn": "Speech Emotion Recognition Explanation Auditing",
+          "proposedMethod": null,
+          "datasets": [
+            "CREMA-D",
+            "IEMOCAP",
+            "RAVDESS"
+          ],
+          "what": "Audio-LLMが出力する音声感情予測の説明（トーンやピッチなど）が、実際にモデル内部でそれら韻律特徴（ピッチ・エネルギー）に依存しているかを検証・評価している。",
+          "whatEn": "The paper audits whether Audio-LLMs' generated explanations regarding vocal delivery (such as tone or pitch) for speech emotion predictions faithfully reflect their actual sensitivity to pitch and energy.",
+          "novel": "テキストのみ、原音、韻律保持再合成、ピッチ・エネルギー平坦化再合成を対照実験環境で比較し、モデルの説明（言及）と実際の感度（平坦化への反応）が解離していることを明示的に示した点を主張している。",
+          "novelEn": "The authors claim novelty in systematically showing through matched audit controls that an Audio-LLM's generated prosodic explanations frequently diverge from its actual measured sensitivity to pitch and energy interventions.",
+          "method": "再合成によるアーティファクトやラベル順序の影響を制御した上で、各種音声条件（原音、韻律保持、ピッチ/エネルギー平坦化等）における認識精度および生成説明テキストの変化を比較分析した。",
+          "methodEn": "The authors conducted a matched audit comparing text-only, original audio, prosody-preserving resynthesis, and pitch-/energy-flattened resynthesis while controlling for resynthesis artifacts and label order.",
+          "validation": "CREMA-D、IEMOCAP、RAVDESSデータセットを用いて複数のモデル（Kimi-AudioやQwen系列など）を監査し、音声言及と実際の平坦化への反応が一致しない事例が多数存在することを実証した。",
+          "validationEn": "Audits on datasets such as CREMA-D, IEMOCAP, and RAVDESS across multiple models (e.g., Kimi-Audio, Qwen models) demonstrated that cited vocal delivery often fails to track the actual effect of pitch/energy flattening.",
+          "discussion": "本監査はピッチおよびエネルギーの操作に対する感度のみを対象としており、あらゆる韻律手がかりを包括的に評価しているわけではないと指摘している。",
+          "discussionEn": "The findings are limited to pitch and energy interventions and do not necessarily extend to every possible prosodic cue.",
+          "abstractJa": "音声大言語モデル（Audio-LLM）は、トーンやピッチなどの声の出し方を根拠として挙げながら、音声感情の予測を説明することが増えている。しかし、流暢な韻律的根拠があるからといって、韻律が予測を駆動したとは限らない。我々が監査したモデルでは、感情的な発話を聴くこと、そのピッチとエネルギーが平坦化されたときに反応すること、そしてそれを報告することは別物であることがわかった。我々の適合監査では、再合成アーティファクトとラベル順序をコントロールした上で、テキストのみの入力、オリジナルの音声、韻律を保持した再合成、ピッチとエネルギーを平坦化した再合成を比較する。第一に、見かけ上の依存度はこれらのコントロールに依存する。コントロールがなければ、CREMA-Dで測定された主要監査対象の5つのモデルすべてがピッチとエネルギーに依存しているように見えた。コントロールを適用すると、Kimi-AudioのみがIEMOCAPとCREMA-Dの両方で信頼できる効果を示した。第二に、声の中の感情を認識することが、そのピッチとエネルギーに反応することを意味しない。QwenモデルはRAVDESSで0.78-0.92の同一テキスト精度に達するが、平坦化にはほとんど反応しない。第三に、説明と測定された感度は双方向に乖離する。発話の32-47%において、Qwenモデルは平坦化しても答えがほとんど変わらない場面で声の出し方を言及しており、Kimi-Audioは平坦化に反応するにもかかわらず説明の3%でしか声に言及しない。Qwen2-Audioに至っては、ピッチが平坦な音声に対して抑揚を言及することすらある。3つの新しいモデルを含むモデル全体において、声に言及することは平坦化の効果を追跡していない。これらの発見はピッチとエネルギーの介入に対する感度に関するものであり、あらゆる韻律の手がかりに関するものではない。説明とは適合介入に対して検証すべき主張であり、モデルが使用した手がかりの記録ではない。",
+          "nextReads": [
+            {
+              "label": "Qwen2-Audio Technical Report (2024)",
+              "arxivId": "2407.10759",
+              "url": "https://arxiv.org/abs/2407.10759",
+              "verified": true,
+              "source": "arxiv_api"
+            }
+          ],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.41890v2",
+          "date": "Dec 25",
+          "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+          "titleJa": "Chronicle: リアルタイムデュアルブレイン音声エージェントのための統一的データ・後処理学習・評価フレームワーク",
+          "authors": [
+            "Yangzhuo Li",
+            "Yifu Chen",
+            "Shengpeng Ji",
+            "Shangyue Jia",
+            "Hongchen Pan"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749 single-turn snapshots and 258 end-to-end tasks) across code and generalist domains; through a harness-agnostic design, it enables decoupled evaluation of standalone front-brains, single-harness cross-model generalization, and full system performance across direct chat, local tool use, and asynchronous delegation. For data construction, we build a live-execution closed-loop collection pipeline that decouples offline user behavior specifications encoding task constraints, knowledge boundaries, and dependency-gated nodes from an online agentic user simulator equipped with read-only environment perception, asynchronous timing decisions, and first-person appraisal to generate real-time spoken instructions in live sandboxes, while further exploring a node-free simulated back-brain for low-resource training. We also explore a multi-stage post-training pipeline spanning mixed SFT and online RL, combining Predicate Graph process rewards with Sibling Branching counterfactual replay to address sparse terminal credit assignment, node-criticality differentiation, and fatal delegation error attribution across heterogeneous harnesses. Post-trained models substantially outperform their base models and match frontier closed-source realtime voice models on WavAgentBench while preserving foundational spoken and full-duplex capabilities. Finally, we conduct systematic attribution analyses over trajectory synthesis paradigms, role pools, SFT data composition, harness protocols, and RL mechanisms, and open-source the complete framework, benchmark, data, and model weights.",
+          "comment": "The release is available at https://github.com/NARUTO-2024/Chronicle. The Research Project is available at https://naruto-2024.github.io/chronicle.github.io/",
+          "journalRef": null,
+          "categories": [
+            "eess.AS",
+            "cs.AI",
+            "cs.LG",
+            "cs.MM",
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.41890v2",
+          "category": "foundation",
+          "task": "音声エージェント",
+          "taskEn": "Voice Agents",
+          "proposedMethod": "Chronicle",
+          "datasets": [
+            "WavAgentBench"
+          ],
+          "what": "リアルタイムフルデュプレックスのフロントブレインと非同期汎用バックブレインを協調させる音声エージェントのための統合フレームワークChronicleと、評価ベンチマークWavAgentBenchを提案している。",
+          "whatEn": "The paper introduces Chronicle, a unified framework for real-time dual-brain voice agents combining a full-duplex front-brain with a back-brain, alongside the WavAgentBench benchmark.",
+          "novel": "オフライン仕様とオンラインシミュレータを分離したループ型データ収集パイプラインと、述語グラフ報酬および反実仮想プレイバックを組み合わせた多段階ポストトレーニング手法を提案した点。",
+          "novelEn": "The authors claim novelty in establishing a closed-loop data collection pipeline decoupling task specs from online user simulation, and a multi-stage post-training strategy with Predicate Graph rewards and Sibling Branching replay.",
+          "method": "直接チャット、ローカルツール利用、非同期委譲を評価する1,007個のライブサンドボックス（WavAgentBench）を構築し、シミュレートされたユーザー環境によるリアルタイム対話データの自動生成と、SFTおよびオンラインRLを組み合わせた多段階のファインチューニングを行う。",
+          "methodEn": "The method constructs 1,007 live sandbox instances for evaluation (WavAgentBench), builds a closed-loop data collection pipeline using an agentic user simulator, and applies a multi-stage post-training pipeline with mixed SFT and online RL using process rewards.",
+          "validation": "WavAgentBenchにおいて提案手法で学習したモデルがベースモデルを大幅に上回り、フルデュプレックス機能を維持しながら最新の商用商用密閉型リアルタイム音声モデルに匹敵する性能を示した。",
+          "validationEn": "Validation on WavAgentBench demonstrates that post-trained models significantly outperform base models and match frontier closed-source real-time voice models while preserving full-duplex capabilities.",
+          "discussion": "計算リソースコストや大規模な実環境展開における応答遅延の影響などについては、アブストラクトで具体的な言及が制限されている。",
+          "discussionEn": "The abstract provides limited details on potential computational resource constraints or real-world system latency trade-offs during deployment.",
+          "abstractJa": "本論文では、リアルタイムなフルデュプレックス・フロントブレインと非同期の汎用バックブレインを協調させる音声エージェントのための、統合データ合成・後処理学習（ポストトレーニング）・評価フレームワークであるChronicleとWavAgentBenchを提案します。WavAgentBenchは、コードおよび汎用ドメインにわたる1,007個のライブサンドボックスインスタンス（749個の単一ターンSnapshotと258個のエンドツーエンドタスク）で構成されています。ハーネスに依存しない設計により、スタンドアロンのフロントブレインの個別評価、単一ハーネスでのモデル間汎化、ならびに直接チャット、ローカルツール利用、非同期委譲にわたるシステム全体のパフォーマンス評価を可能にします。データ構築においては、タスク制約や知識境界などを符号化するオフラインのユーザー行動仕様と、読み取り専用の環境知覚や非同期タイミング決定を備えたオンラインの自律型ユーザーシミュレータを分離したライブ実行閉ループ収集パイプラインを構築し、ライブサンドボックス内でリアルタイムの音声指示を生成するとともに、低リソース学習向けのノードフリーなシミュレートバックブレインも探求します。また、混合SFTとオンラインRLにわたる多段階ポストトレーニングパイプラインを提案し、Predicate Graphプロセス報酬とSibling Branching反実仮想リプレイを組み合わせることで、疎な終末信用割当、ノード重要度の差別化、および異種ハーネス間での致命的な委譲エラーの帰属課題に対処します。ポストトレーニングされたモデルは、ベースモデルを大幅に上回り、基礎的な音声およびフルデュプレックス機能を維持しながら、WavAgentBenchにおいて最先端の商用クローズドソースリアルタイム音声モデルに匹敵する性能を達成しました。最後に、軌跡合成パラダイム、役割プール、SFTデータ構成、ハーネスプロトコル、RLメカニズムに関する系統的な帰属分析を行い、フレームワーク、ベンチマーク、データ、およびモデル重みの全体をオープンソース化します。",
+          "nextReads": [
+            {
+              "label": "AgentBench: Evaluating LLMs as Agents (2023)",
+              "arxivId": "2308.03688",
+              "url": "https://arxiv.org/abs/2308.03688",
+              "verified": true,
+              "source": "arxiv_api"
+            }
+          ],
+          "citationCount": null,
+          "githubRepo": "https://github.com/NARUTO-2024/Chronicle",
+          "upvotes": 14,
+          "projectPage": "https://naruto-2024.github.io/chronicle.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "separation",
+      "label": "音源分離",
+      "labelEn": "Source Separation",
+      "color": "#4ade80",
+      "papers": [
+        {
+          "id": "2612.49881v1",
+          "date": "Dec 31",
+          "title": "Who Gets to Interrupt? A Measured-Latency Diagnostic Study of Simulated Audio-Visual Manipulation",
+          "titleJa": "誰が割り込む権利を持つか？シミュレートされた視覚音声操作の計測されたレイテンシ診断研究",
+          "authors": [
+            "Shengzhe Fan"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "When a moving robot arm hears a nearby person speak or clap, inference latency consumes physical execution time under the prior command. Under this deadline pressure, native audio-visual policies and modular speech-separation cascades fail in opposite regimes rather than producing a clean winner. We introduce MidMotion, a simulated 50 Hz ManiSkill3 diagnostic harness and technical report that charges measured synchronous GPU latency directly to command availability. On a one-shot blind suite of 108 paired episodes across four held-out synthetic voices, a pretrained-specialist modular separation-with-fallback cascade (MOD-SEP-FB, train-split calibration only) reaches 92/108 (85.19%) strict success vs. 76/108 (70.37%) for a frozen native policy trained on non-overlapping audio (GRPO-V4), a confirmatory +14.81 pp gain (95% paired t-CI [+5.12, +24.51] pp, Holm p=0.0092). Yet closer diagnostics bound both paradigms: over unseparated MOD-CAS (88/108), separation-with-fallback adds a non-significant +3.70 pp (p=0.3482), and native policies lead single-speaker episodes (51-53/54 vs. 48/54). Offline counterfactual anchor-swap probes under small-scale fine-tuning stall at 19.4-33.3% exact pair accuracy despite 79.2-87.5% clean controls (registered INTERMEDIATE). On zero-retuning recorded human audio (Suite 3A, carrying a GPU-1 canary-halt deviation), modular separation leads hybrid cocktail switches (14/18 vs. 5/18) and avoids cough false pauses (0/3 vs. 2/3), whereas on composed real claps the modular heuristic detector fires on 0/9 episodes while native policies pause early and reach 8/9-9/9 (left ambiguous against generic impulsive braking by the cough false pauses). All closed-loop trials are simulated with single-seed frozen checkpoints and four held-out synthetic speakers in Suites 1-2 and hybrid Suite 3A operator speech.",
+          "comment": "32 pages, 7 figures, 13 tables. Code and verification scripts: https://github.com/fanshengzhe97/midmotion",
+          "journalRef": null,
+          "categories": [
+            "cs.RO",
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.49881v1",
+          "category": "separation",
+          "task": "音響視覚ロボット制御",
+          "taskEn": "Audio-Visual Robot Control",
+          "proposedMethod": "MidMotion",
+          "datasets": [
+            "ManiSkill3"
+          ],
+          "what": "本論文は、推論遅延が物理的な動作実行時間に影響を与える設定下で、ロボットの音響視覚ポリシーとモジュール型音源分離カスケードの割り込み応答性能を比較評価した診断研究である。",
+          "whatEn": "This study evaluates the trade-off between inference latency and physical execution time in audio-visual robotic control using the MidMotion diagnostic framework.",
+          "novel": "実測された同期GPUレイテンシを直接コマンド実行遅延として計算する50 Hz ManiSkill3診断環境「MidMotion」を構築し、ネイティブな音響視覚ポリシーとモジュール型音声分離カスケードの限界領域を明らかにした点。",
+          "novelEn": "The author introduces MidMotion, a 50 Hz ManiSkill3 diagnostic harness charging measured GPU latency directly to command execution, systematically revealing performance trade-offs in end-to-end vs. modular approaches.",
+          "method": "50 Hz ManiSkill3ベースの診断環境にて、フォールバック付きモジュール分離カスケード（MOD-SEP-FB）と未分離カスケード、およびエンドツーエンドネイティブポリシー（GRPO-V4）の応答速度とタスク達成率を厳密なエピソード試験で測定・分析した。",
+          "methodEn": "Using the 50 Hz ManiSkill3 platform, the author compared a modular separation-with-fallback cascade against frozen native policies and unseparated baselines across paired evaluation episodes and real recorded audio tests.",
+          "validation": "108個のアニメーション合成音声エピソードにおいて、モジュール型分離カスケードが85.19%の成功率を達成し、ネイティブポリシー（70.37%）に対して+14.81 ppの有意な優位性を示した一方、単一話者時や拍手音検知など特定の条件下ではネイティブ手法が優位になる限界も示された。",
+          "validationEn": "On 108 synthetic voice episodes, modular separation achieved 85.19% success versus 70.37% for the native policy. However, native policies performed better in single-speaker settings and real clap detection.",
+          "discussion": "モジュール型の音声判定ルールは非音声ノイズ（咳など）と拍手音の区別に課題が残り、小規模ファインチューニングでのカウンタファクチュアルプローブ精度が低下する限界が示されている。",
+          "discussionEn": "Modular heuristic detectors struggled to distinguish between real claps and false pauses like coughs, and counterfactual anchor-swap probes showed accuracy degradation.",
+          "abstractJa": "移動中のロボットアームが近くの人の話し声や拍手を聞いた際、推論の遅延は事前のコマンド下で物理的な実行時間を消費します。この締切時間の圧力下では、ネイティブな視覚音声ポリシーとモジュール型の音声分離カスケードは、明確な勝者を生み出すのではなく、相反する条件下で失敗します。本論文では、計測された同期GPUレイテンシをコマンド利用可能性に直接計算する、シミュレートされた50 Hz ManiSkill3診断ハーネス兼技術レポート「MidMotion」を導入します。未知の合成音声4種にわたる108のペアエピソードからなるワンショットブラインドテストにおいて、事前学習済み専門モデルによるフォールバック付きモジュール分離カスケード（MOD-SEP-FB）は、85.19%（92/108）の厳格な成功率に達し、重複のない音声で訓練された凍結ネイティブポリシー（GRPO-V4）の70.37%（76/108）に対して、+14.81 ppの有意な向上（Holm p=0.0092）を確認しました。しかし、詳細な診断により両パラダイムの限界が境界付けられました。未分離のMOD-CAS（88/108）に対して分離フォールバックの追加効果は有意ではなく（+3.70 pp, p=0.3482）、単一話者エピソードではネイティブポリシーが優位でした（48/54に対し51-53/54）。実録音音声による再調整なしテストでは、モジュール分離がハイブリッドなカクテルパーティ切り替えにおいて優れ（14/18に対し5/18）、咳による誤停止を回避した一方、現実の拍手音に対してモジュール型検出器が反応しなかったのに対し、ネイティブポリシーは即座に停止し高い達成率を示しました。すべてのクローズドループ試行は単一シードの凍結チェックポイントでシミュレーションされています。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.49410v1",
+          "date": "Dec 30",
+          "title": "Robust Streaming ASR with Decoupled Separation and Recognition",
+          "titleJa": "音源分離と音声認識の切り離しによる堅牢なストリーミング自動音声認識",
+          "authors": [
+            "Yufeng Yang",
+            "Cheng Yu",
+            "Vahid Ahmadi Kalkhorani",
+            "DeLiang Wang"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Real-time speech transcription that is robust to background noise, room reverberation, and interfering speakers is critical for many real-world automatic speech recognition (ASR) applications. To address these interferences, multi-condition training (MCT) is commonly employed for training an ASR model, but it requires large-scale training data and degrades recognition performance on clean speech. In this work, we propose a decoupled framework that leverages an online speech separation frontend, and a streaming ASR backend trained only on clean speech, for robust streaming ASR. We benchmark the proposed approach on LibriSpeech, CHiME-4, and LibriCSS datasets, and demonstrate that the decoupled framework consistently outperforms the MCT-based baselines for streaming ASR. Our approach is also shown to generalize to large pre-trained speech models, offering a modular approach for robust streaming ASR that avoids task-specific re-training and MCT.",
+          "comment": "Interspeech 2026",
+          "journalRef": null,
+          "categories": [
+            "cs.SD",
+            "eess.AS"
+          ],
+          "url": "https://arxiv.org/abs/2612.49410v1",
+          "category": "separation",
+          "task": "音声認識",
+          "taskEn": "Speech Recognition",
+          "proposedMethod": null,
+          "datasets": [
+            "LibriSpeech",
+            "CHiME-4",
+            "LibriCSS"
+          ],
+          "what": "オンライン音源分離フロントエンドとクリーン音声でのみ学習したストリーミングASRバックエンドを切り離して統合した、雑音や残響に強いストリーミング音声認識フレームワークの提案。",
+          "whatEn": "This paper proposes a decoupled framework combining an online speech separation frontend with a streaming ASR backend trained solely on clean speech for robust real-time speech recognition.",
+          "novel": "著者らは、従来のマルチコンディショントレーニング（MCT）に伴う大量のデータ要件やクリーン音声における性能劣化を回避し、事前学習済み大規模モデルにも適応可能なモジュール型の構成を実現したと主張している。",
+          "novelEn": "The authors claim that their decoupled framework avoids the need for task-specific re-training or multi-condition training, preventing clean speech degradation and facilitating integration with large pre-trained models.",
+          "method": "オンラインの音源分離モデルをフロントエンドに配置し、バックエンドのストリーミングASRモデルはクリーン音声のみで学習・接続する分離型構成を採用した。",
+          "methodEn": "The architecture decouples the frontend online speech separation from the streaming ASR backend, which is trained exclusively on clean speech data.",
+          "validation": "LibriSpeech、CHiME-4、LibriCSSのデータセットを用いて実験を行い、提案する分離型フレームワークがMCTに基づくベースライン手法を一貫して上回ることを実証した。",
+          "validationEn": "Validation on LibriSpeech, CHiME-4, and LibriCSS datasets demonstrated that the proposed decoupled framework consistently outperforms MCT-based baselines.",
+          "discussion": "アブストラクトには具体的な限界や失敗事例についての記述はないが、特定分離モデルとASR間の相互作用における一般化特性についての検討が含まれる。",
+          "discussionEn": "The abstract does not explicitly state specific limitations or failure cases.",
+          "abstractJa": "背景雑音、部屋の残響、干渉話者に対して堅牢なリアルタイム音声文字起こしは、多くの実世界の自動音声認識（ASR）アプリケーションにおいて極めて重要です。これらの干渉に対処するため、一般的にマルチコンディショントレーニング（MCT）がASRモデルの学習に用いられますが、大規模な学習データが必要であり、クリーン音声に対する認識性能が低下するという課題があります。本研究では、オンライン音源分離フロントエンドと、クリーン音声のみで学習されたストリーミングASRバックエンドを活用する切り離し型（decoupled）フレームワークを提案し、堅牢なストリーミングASRを実現します。LibriSpeech、CHiME-4、LibriCSSデータセット上で提案手法を評価し、切り離し型フレームワークがストリーミングASRにおいてMCTベースのベースラインを一貫して上回ることを示します。また、本手法は大規模な事前学習済み音声モデルにも汎化し、タスク固有の再学習やMCTを回避する堅牢なストリーミングASRのためのモジュール型アプローチを提供します。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.45974v1",
+          "date": "Dec 29",
+          "title": "Flow-Based Target Speaker Extraction with Positive and Negative Enrollments",
+          "titleJa": "ポジティブおよびネガティブエンロールメントを用いたフローベースのターゲット話者抽出",
+          "authors": [
+            "GaRam Lee",
+            "Jiseong Woo",
+            "Jaehyun Ahn",
+            "Heeseung Kim"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Target speaker extraction (TSE) typically assumes a clean target-only enrollment, which is difficult to obtain in noisy multi-speaker environments. Recent work uses Positive and Negative (PN) Enrollments that differ in whether the target speaker is present, but has focused on discriminative approaches. Generative approaches have recently shown strong performance in conventional TSE, yet remain unexplored in this setting. We propose the first flow-based TSE framework for PN Enrollments that performs one-step inference using an estimated mixing ratio (MR). We introduce MR-Jitter for robustness to MR estimation errors, Dual Data-Space Optimization (DualDSO) for endpoint and trajectory supervision, and Distribution-Skewed Speaker Sampling (DSSS) to increase repeated speaker exposure while preserving speaker diversity. Across four mixture/enrollment conditions, our framework improves SI-SNRi by 2.32 to 2.41 dB over the P/N baseline, with consistent gains in STOI and DNSMOS.",
+          "comment": "5 pages. Submitted to ICASSP 2027. Audio samples: https://flow-pntse.github.io/",
+          "journalRef": null,
+          "categories": [
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.45974v1",
+          "category": "separation",
+          "task": "ターゲット話者抽出",
+          "taskEn": "Target Speaker Extraction",
+          "proposedMethod": "Flow-Based TSE with PN Enrollments",
+          "datasets": [],
+          "what": "ターゲット話者の有無が異なるポジティブおよびネガティブ（PN）エンロールメント条件において、推測された混合比率（MR）を用いて1ステップ推論を行う初のフローベースターゲット話者抽出フレームワークを提案している。",
+          "whatEn": "The paper proposes the first flow-based target speaker extraction (TSE) framework for Positive and Negative (PN) enrollments using one-step inference with an estimated mixing ratio (MR).",
+          "novel": "PNエンロールメント設定にフローベースの生成アプローチを初めて適用し、MR-Jitter、DualDSO、DSSSなどの各種頑健化・学習手法を導入した点。",
+          "novelEn": "The authors claim novelty in being the first to apply a generative flow-based approach to the PN enrollment TSE setting, introducing MR-Jitter, DualDSO, and DSSS techniques.",
+          "method": "推測された混合比率（MR）に基づく1ステップ推論のフローモデルを構築し、MR推定誤差への頑健性を高めるMR-Jitter、端点および軌跡監視を行うDualDSO、話者多様性を保ちつつ重複露出を増やすDSSSを導入した。",
+          "methodEn": "The method uses a flow-based architecture performing one-step inference with estimated MR, integrated with MR-Jitter for estimation error robustness, DualDSO for endpoint/trajectory supervision, and DSSS for speaker sampling.",
+          "validation": "4つの混合・登録条件において実験を行い、P/Nベースラインと比較してSI-SNRiを2.32〜2.41 dB向上させ、STOIおよびDNSMOSにおいても一貫した改善を示した。",
+          "validationEn": "Validation across four mixture/enrollment conditions showed an SI-SNRi improvement of 2.32 to 2.41 dB over the P/N baseline, alongside consistent gains in STOI and DNSMOS.",
+          "discussion": "推定された混合比率（MR）に依存するため、極端に精度が低いMR推定時や想定外の音響環境における挙動についての制限事項は明記されていない。",
+          "discussionEn": "Specific failure cases or potential sensitivity limits under highly accurate or erroneous MR scenarios are not explicitly detailed in the abstract.",
+          "abstractJa": "ターゲット話者抽出（TSE）では通常、クリーンなターゲットのみの登録音声を仮定するが、これは雑音の多い多人数話者環境では取得が困難である。最近の研究では、ターゲット話者の存在有無が異なるポジティブおよびネガティブ（PN）エンロールメントが用いられているが、識別的アプローチに焦点が当てられてきた。生成アプローチは従来のTSEで強力な性能を示しているが、この設定では未開拓のままである。本稿では、推定された混合比率（MR）を用いて1ステップ推論を行う、PNエンロールメント向け初のフローベースTSEフレームワークを提案する。MR推定誤差に対する頑健性のためのMR-Jitter、端点および軌跡監視のためのDual Data-Space Optimization（DualDSO）、そして話者の多様性を維持しながら同一話者への繰り返し露出を増やすDistribution-Skewed Speaker Sampling（DSSS）を導入する。4つの混合・登録条件において、本フレームワークはP/Nベースラインに対してSI-SNRiを2.32から2.41 dB向上させ、STOIおよびDNSMOSにおいても一貫した利得を達成した。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.42954v1",
+          "date": "Dec 26",
+          "title": "StreamFlowTSE: Flow-Based Streaming Target Speaker Extraction with Role-Aware History Conditioning",
+          "titleJa": "StreamFlowTSE: 役割認識ヒストリ条件付けを備えたフローベースストリーミングターゲット話者抽出",
+          "authors": [
+            "Jinming Zhang",
+            "Wei Rao",
+            "Eng Siong Chng",
+            "Haizhou Li"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Streaming target speaker extraction (TSE) isolates an enrolled speaker causally from overlapping speech and background noise. While generative models improve perceptual quality over discriminative extractors, existing streaming codec language models often degrade in intelligibility and recognition accuracy on short chunks, whereas flow-based extractors remain limited to offline processing. We propose StreamFlowTSE, a streaming rectified-flow framework that directly refines buffered complex mixture chunks into target speech. To sustain acoustic continuity and speaker consistency across chunk boundaries, StreamFlowTSE conditions on bounded causal histories and introduces a role-aware identity adaptation module that dynamically refines speaker conditioning using past extracted speech and the remaining mixture residual. A two-stage training strategy bridges the gap between clean training context and imperfect streaming histories while aligning perceptual quality, fidelity, and speaker identity. Experiments on clean and noisy Libri2Mix across chunk latencies from 64 to 1,024 ms, as well as zero-shot out-of-domain VCTK2Mix, show that StreamFlowTSE consistently outperforms chunk-matched streaming baselines in waveform fidelity, perceptual quality, and recognition while maintaining strong intelligibility and speaker consistency and running faster than real time.",
+          "comment": null,
+          "journalRef": null,
+          "categories": [
+            "eess.AS",
+            "cs.SD"
+          ],
+          "url": "https://arxiv.org/abs/2612.42954v1",
+          "category": "separation",
+          "task": "話者抽出",
+          "taskEn": "Target Speaker Extraction",
+          "proposedMethod": "StreamFlowTSE",
+          "datasets": [
+            "Libri2Mix",
+            "VCTK2Mix"
+          ],
+          "what": "ストリーミング処理環境において、因果的なヒストリ依存性と役割認識型適応モジュールを活用し、高品質かつ話者一貫性を保ったターゲット話者抽出を行うRectified Flowモデルを提案している。",
+          "whatEn": "The paper proposes StreamFlowTSE, a streaming rectified-flow framework that performs target speaker extraction using bounded causal history and a role-aware identity adaptation module.",
+          "novel": "オフライン処理に限られていたFlowモデルをストリーミングターゲット話者抽出に適用し、過去の抽出音声と残差情報を用いてターゲット話者の条件付けを動的に更新する役割認識モジュールを導入した点。",
+          "novelEn": "The novelty includes adapting rectified flow to streaming TSE and introducing a role-aware identity adaptation module that dynamically refines speaker conditioning using past extracted speech and remaining mixture residuals.",
+          "method": "バッファリングされた複素混合音チャンクを直接ターゲット音声へ変換するRectified Flowをベースとし、限定された因果的ヒストリと過去の抽出結果・残差に基づく役割認識適応モジュール、およびクリーンな文脈とストリーミング文脈の乖離を埋める2段階学習を採用している。",
+          "methodEn": "The method builds on streaming rectified flow to refine buffered complex mixture chunks, incorporating bounded causal history, a role-aware adaptation module using past speech and residual, and a two-stage training strategy.",
+          "validation": "Libri2Mix（クリーン・ノイズ環境）および未知ドメインのVCTK2Mixにおいて、64〜1024msの遅延設定でチャンクサイズを一致させたストリーミングベースラインと比較し、波形忠実度、知覚品質、認識精度で優位性を示し、リアルタイムを超える処理速度を確認した。",
+          "validationEn": "Evaluations on Libri2Mix and out-of-domain VCTK2Mix across latencies (64–1,024 ms) show superior performance over streaming baselines in fidelity, perceptual quality, and recognition with faster-than-real-time throughput.",
+          "discussion": "超低遅延時における限界や複雑な複数話者環境での挙動の詳細については、アブストラクトの記述のみからは十分に判断できない。",
+          "discussionEn": "Detailed limitations regarding performance at extreme lower latencies or in more complex multi-speaker overlap scenarios are not fully specified in the abstract.",
+          "abstractJa": "ストリーミングターゲット話者抽出（TSE）は、重複する音声や背景ノイズから登録された話者を因果的に孤立させます。生成モデルは識別型の抽出器と比較して知覚的品質を向上させますが、既存のストリーミングコーデック言語モデルは短チャンク処理において明瞭度や認識精度が低下することが多く、一方でフローベースの抽出器はオフライン処理に制限されたままでした。本論文では、バッファリングされた複素混合音チャンクを目的の音声へと直接洗練させる、ストリーミングRectified-FlowフレームワークであるStreamFlowTSEを提案します。チャンク境界間での音響的連続性と話者の一貫性を維持するため、StreamFlowTSEは制限された因果的ヒストリで条件付けを行い、過去に抽出された音声と残りの混合音残差を用いて話者条件付けを動的に調整する、役割認識型アイデンティティ適応モジュールを導入します。2段階の学習戦略により、クリーンな学習コンテキストと不完全なストリーミングヒストリとのギャップを埋めつつ、知覚品質、忠実度、および話者アイデンティティを調和させます。64〜1,024 msのチャンクラテンシーにおけるクリーンおよびノイズ環境のLibri2Mix、さらにゼロショットのドメイン外VCTK2Mixでの実験により、StreamFlowTSEは高い明瞭度と話者一貫性を維持し、リアルタイムより高速に動作しながら、チャンクサイズを合わせたストリーミングベースラインを波形忠実度、知覚品質、および認識精度の面で一貫して上回ることが示されました。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        }
+      ]
+    },
+    {
+      "id": "anomaly",
+      "label": "異音検知",
+      "labelEn": "Anomalous Sound Detection",
+      "color": "#fb923c",
+      "papers": [
+        {
+          "id": "2612.49166v1",
+          "date": "Dec 30",
+          "title": "MFAD: model-factory machine sounds for anomaly detection and identification under day-to-day drift",
+          "titleJa": "MFAD：日々生じるドリフト下での異常検知および同定のためのモデルファクトリー機械音データセット",
+          "authors": [
+            "Takao Tomono",
+            "Kazuya Tsujimura",
+            "Hideori Tanaka"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Unsupervised acoustic anomaly detection is usually benchmarked on single machines recorded under conditions that may differ between normal and anomalous data. We present MFAD, a dataset of a model factory line with four devices -- a conveyor, a vacuum evaporator and two spray units -- in a soundproof room, recorded simultaneously by three directional microphones and a four-channel 360-degree microphone. MFAD contains 2730 files (390 takes per channel, 29 GB) covering normal operation, one anomalous device running alone, one anomalous device running with the others, and two simultaneous anomalies (13 pairs), for eight anomaly types, with per-file metadata and recording dates. Comparing normal recordings of the same device made on the same day and five to seven weeks apart, we find that machine tones shift by a median of about 1-4 dB and by up to 11 dB between days, against 0.1-0.8 dB within a day. We therefore provide a benchmark in which normal and anomalous recordings are at most one day apart, together with a drift control of normal recordings made weeks later. With autoregressive features, one-class SVMs reach frame-level ROC-AUCs of 0.74-0.89 on the directional microphones; a quantum fidelity kernel with the standard ZZ feature map is never significantly better than the RBF kernel. Conveyor speed faults are detected on every channel and belt-tension faults on one, but spray-nozzle faults are not, while the same detectors flag 80-95% of the windows of a normal spray-unit recording made five weeks later. Replacing the AR features by MFCCs raises the AUCs to 0.79-0.94 but makes the detectors flag that later-day normal recording on all seven channels, so feature choice trades detection against day sensitivity. For anomalies with all devices running, which were recorded on other days, we give cross-day reference results.",
+          "comment": "12 pages, 6 figures. Submitted to PRX Intelligence. Dataset: https://doi.org/10.5281/zenodo.25626424 ; code: https://github.com/q-tomono-lab/MFAD",
+          "journalRef": null,
+          "categories": [
+            "quant-ph",
+            "cs.SD",
+            "physics.data-an"
+          ],
+          "url": "https://arxiv.org/abs/2612.49166v1",
+          "category": "anomaly",
+          "task": "異常検知",
+          "taskEn": "Anomaly Detection",
+          "proposedMethod": "MFAD",
+          "datasets": [
+            "MFAD"
+          ],
+          "what": "モデル工場ラインで録音された、日々の経時ドリフト下における機械音の異常検知および同定のためのデータセットおよびベンチマークの提案。",
+          "whatEn": "A dataset and benchmark for machine sound anomaly detection and identification under day-to-day drift recorded in a model factory line.",
+          "novel": "著者らは、数週間離れた正常録音間での音調シフト（最大11 dB）の課題を明らかにし、ドリフトを制御したベンチマークと量子フィデリティカーネル等の評価基準を提供した点を主張している。",
+          "novelEn": "The authors claim novelty in highlighting significant day-to-day machine tone shifts (up to 11 dB) and providing a drift-controlled benchmark along with baseline evaluations including quantum fidelity kernels.",
+          "method": "防音室内のモデル工場ライン（4機器）に指向性マイクと360度マイクを配置して録音された2,730ファイルから構成され、自己回帰特徴量やMFCCとOne-Class SVM、量子フィデリティカーネル等を組み合わせて性能とドリフト感度のトレードオフを分析している。",
+          "methodEn": "The dataset comprises 2,730 files recorded using directional and 360-degree microphones in a soundproof room, and is evaluated using AR features or MFCCs with One-Class SVMs and quantum fidelity kernels to analyze detection performance versus day sensitivity.",
+          "validation": "指向性マイクにおいて自己回帰特徴量とOne-Class SVMで0.74〜0.89のフレームレベルROC-AUCを達成し、MFCCを使用すると0.79〜0.94に向上する一方で後日の正常録音に対する感度過多が生じるトレードオフを示した。",
+          "validationEn": "Validation shows frame-level ROC-AUCs of 0.74-0.89 using AR features with One-Class SVMs on directional microphones, which improves to 0.79-0.94 with MFCCs but introduces higher sensitivity to normal recordings from later days.",
+          "discussion": "コンベア速度異常などは検出可能である一方、スプレーノズル故障の検出が困難であることや、特徴量選択における異常検出力と経時変化への感度とのトレードオフが課題として挙げられている。",
+          "discussionEn": "Limitations include the difficulty of detecting spray-nozzle faults and the inherent trade-off between anomaly detection capability and sensitivity to day-to-day drift based on feature selection.",
+          "abstractJa": "教師なし音響異常検知は通常、正常データと異常データで録音条件が異なる可能性のある単一機械でベンチマークされます。本論文では、防音室内の4つの機器（コンベア、減圧蒸発器、2つのスプレーユニット）を備えたモデル工場ラインを、3つの指向性マイクと4チャンネルの360度マイクで同時録音したデータセット「MFAD」を提案します。MFADは8種類の異常タイプに対応し、正常動作、単一機器の異常動作、他機器と同時の異常動作、2つの同時異常（13ペア）をカバーする2730ファイル（チャンネルあたり390テイク、29 GB）を含み、ファイルごとのメタデータと録音日付が付属しています。同じ機器の同日と5〜7週間離れた正常録音を比較すると、同日内の変化（0.1〜0.8 dB）に対して、機器の音調が日によって中央値で約1〜4 dB、最大で11 dBシフトすることが分かりました。そのため、正常録音と異常録音が最大1日しか離れていないベンチマークと、数週間後の正常録音によるドリフト制御を提供します。自己回帰（AR）特徴量を用いると、One-Class SVMは指向性マイクで0.74〜0.89のフレームレベルROC-AUCに達しますが、標準的なZZ特徴マップを備えた量子フィデリティカーネルはRBFカーネルより有意に優れることはありませんでした。コンベアの速度故障は全チャンネルで、ベルト張力故障は1チャンネルで検出されますが、スプレーノズル故障は検出されず、同時に同じ検出器が5週間後の正常スプレーユニット録音のウィンドウの80〜95%を誤ってフラグ付けします。AR特徴量をMFCCに置き換えるとAUCは0.79〜0.94に向上しますが、7つの全チャンネルでその後の日の正常録音にフラグが立つため、特徴選択は検出力と日ごとの感度のトレードオフになります。すべての機器が動作している異常（他の日に録音）については、日を跨いだ参照結果を提供します。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        },
+        {
+          "id": "2612.43276v1",
+          "date": "Dec 27",
+          "title": "SynthASD: Synthetic Data Generation and Selection for Anomalous Sound Detection",
+          "titleJa": "SynthASD: 異常音検知のための合成データ生成と選択",
+          "authors": [
+            "Wenrui Liang",
+            "Anbai Jiang",
+            "Xinhu Zheng",
+            "Pingyi Fan",
+            "Cheng Lu"
+          ],
+          "org": "",
+          "orgSource": null,
+          "abstract": "Anomalous sound detection (ASD) aims to determine whether a machine is operating normally from its sounds, supporting condition monitoring and predictive maintenance in industrial settings. Because machine faults are rare and diverse, ASD systems are typically trained only on normal recordings. These recordings are often scarce and unevenly distributed across operating conditions, so some conditions are represented by very few samples. A detector trained on such data may misclassify normal sounds from underrepresented conditions as anomalous. We propose SynthASD, a framework that augments the real training data with generated normal samples. A flow-matching generator, conditioned directly on the machine type and operating attributes rather than on text prompts, synthesizes normal samples for any specified condition without reference recordings, providing a pool of candidates for every condition. To further improve data quality, we use two selection methods. The first uses a classifier trained on real recordings to keep candidates whose predicted condition matches the target condition. The second clusters the candidates in the embedding space of a pretrained audio encoder and keeps one representative per cluster, so that the selected samples cover diverse acoustic patterns within each condition. Adding the selected samples improves the harmonic mean over training on real data alone in all three years of DCASE Task 2, from 71.08% to 71.91% in 2023, from 64.42% to 64.75% in 2024, and from 62.23% to 62.65% in 2025. On DCASE 2023, SynthASD achieves the highest evaluation-set (76.48%) and overall (71.91%) scores among published systems. Extensive ablation experiments further analyze the contributions of the generated samples and the selection methods.",
+          "comment": "submitted to IEEE TASLP",
+          "journalRef": null,
+          "categories": [
+            "eess.AS"
+          ],
+          "url": "https://arxiv.org/abs/2612.43276v1",
+          "category": "anomaly",
+          "task": "異常音検知",
+          "taskEn": "Anomalous Sound Detection",
+          "proposedMethod": "SynthASD",
+          "datasets": [
+            "DCASE 2023 Task 2",
+            "DCASE 2024 Task 2",
+            "DCASE 2025 Task 2"
+          ],
+          "what": "実データの正常サンプル不足や稼働条件の不均衡に対処するため、正常な機械音を条件付きで生成し厳選して学習データを拡張するSynthASDフレームワークを提案している。",
+          "whatEn": "The paper proposes SynthASD, a framework that augments real training data by generating and selecting normal machine sound samples to address sample scarcity and condition imbalance.",
+          "novel": "テキストプロンプトではなく機器タイプや稼働属性で直接条件付けを行うFlow-matching生成器と、目標条件への適合性検証およびアコースティックパターンの多様性確保を目的とした2段階の選択手法を組み合わせた点。",
+          "novelEn": "The novelty lies in combining a flow-matching generator conditioned directly on machine type and operating attributes with a two-step selection strategy ensuring both target condition matching and acoustic pattern diversity.",
+          "method": "参照録音なしで稼働条件に応じた正常音候補を生成するFlow-matchingモデルと、実データ分類器による条件適合フィルタリング、および事前学習済みオーディオエンコーダの埋め込み空間でのクラスタリング代表値選択から構成される。",
+          "methodEn": "The method consists of a flow-matching generator that synthesizes normal candidate samples for specified conditions without reference recordings, followed by filtering via a real-data-trained classifier and cluster representative selection in a pretrained audio encoder embedding space.",
+          "validation": "DCASE Task 2の3年分（2023, 2024, 2025）のデータセットで評価し、実データのみで学習したベースラインに対して調和平均スコアが向上したことを確認している。またDCASE 2023において既存の公表システムを超えるスコアを達成している。",
+          "validationEn": "Validation on DCASE Task 2 datasets across three years (2023, 2024, and 2025) demonstrates improved harmonic mean scores over training on real data alone, achieving state-of-the-art results on DCASE 2023.",
+          "discussion": "生成サンプルの品質や選択手法の寄与についてアブレーション実験で分析しているが、未知の未定義な環境変化に対する堅牢性の検証限界などの詳細はアブストラクトからは十分に読み取れない。",
+          "discussionEn": "While ablation studies evaluate the contributions of generated samples and selection methods, broader limitations regarding performance under unobserved environmental shifts are not detailed in the abstract.",
+          "abstractJa": "異常音検知（ASD）は、機械の動作音から正常か異常かを判断し、産業現場での状態監視や予知保全を支援することを目的としています。機械の故障事例は稀で多様であるため、ASDシステムは通常、正常な録音データのみで学習されます。これらの録音は不足しがちで稼働条件ごとに偏りがあるため、特定の条件のサンプル数が非常に少なくなってしまうことがあります。このようなデータで学習された検出器は、サンプル数の少ない条件における正常音を異常と誤分類する可能性があります。本論文では、生成された正常サンプルによって実学習データを拡張するフレームワークであるSynthASDを提案します。テキストプロンプトではなく機械のタイプや稼働属性に直接条件付けされたFlow-matching生成器が、参照録音なしで指定された条件の正常サンプルを合成し、各条件の候補プールを提供します。さらにデータ品質を向上させるため、2つの選択手法を使用します。1つ目は、実録音で学習された分類器を使用して、予測された条件が目標条件と一致する候補を保持します。2つ目は、事前学習されたオーディオエンコーダの埋め込み空間で候補をクラスタリングし、各クラスタから1つの代表サンプルを保持することで、選択されたサンプルが各条件内の多様な音響パターンをカバーするようにします。選択されたサンプルを追加することで、実データのみで学習した場合と比較して、DCASE Task 2の3年分すべて（2023年は71.08%から71.91%、2024年は64.42%から64.75%、2025年は62.23%から62.65%）で調和平均が向上しました。DCASE 2023では、SynthASDは公表されているシステムの中で最も高い評価セットスコア（76.48%）および総合スコア（71.91%）を達成しました。詳細なアブレーション実験により、生成サンプルと選択手法の貢献をさらに分析しています。",
+          "nextReads": [],
+          "citationCount": null,
+          "githubRepo": null,
+          "upvotes": null,
+          "projectPage": null
+        }
+      ]
+    }
+  ],
+  "trend": [
+    "LLaDA3.0-LiveやDuplexLoop、Chronicle、FD-ToolBenchなど、低遅延推論とリアルタイム双方向対話を実現するフルデュプレックス音声エージェントの開発と評価が急拡大しています。",
+    "StreamFlowTSEやCoReSepに代表されるように、フローモデルや事前学習言語・音声基盤モデルを活用したストリーミング目的話者抽出および音源分離の高度化が進んでいます。",
+    "SynthASDによる異常音検知やXLS-Rからの蒸留による偽造音声対策、RAPTORSによる重なり発話対応など、多様なタスクにおける堅牢性と解釈可能性の向上に取り組まれています。"
+  ],
+  "trendEn": [
+    "Full-duplex voice agents facilitating real-time interaction and low latency are rapidly advancing through frameworks like LLaDA3.0-Live, DuplexLoop, Chronicle, and FD-ToolBench.",
+    "Target speaker extraction and speech separation are growing more robust through flow matching and foundation models, as demonstrated by StreamFlowTSE and CoReSep.",
+    "Audio robustness and interpretability are improving across anomaly detection with SynthASD, anti-spoofing knowledge distillation from XLS-R, and overlap-aware diarization via RAPTORS."
+  ]
+}
